@@ -1,0 +1,40 @@
+import { motion } from 'motion/react';
+import { useMemo, useState } from 'react';
+import { player, pool } from '../core/data';
+import { cleanName } from '../core/game';
+import { useSession } from '../net/session';
+import { Btn, Sheet } from './bits';
+import { PlayerCard } from './Card';
+import { Help, SoundBtn } from './App';
+
+const saved = () => { try { return localStorage.getItem('kickbid.name') ?? ''; } catch { return ''; } };
+export function Home() {
+  const x = useSession(); const url = useMemo(() => (new URLSearchParams(location.search).get('room') ?? '').toUpperCase().slice(0, 5), []);
+  const [name, setName] = useState(saved), [code, setCode] = useState(url), [on, setOn] = useState(!!url), [help, setHelp] = useState(false), [credits, setCredits] = useState(false), [need, setNeed] = useState('');
+  const hero = useMemo(() => { const best = pool('all').filter((p) => p.img && p.o >= 89); const ic = pool('icons').filter((p) => p.img && p.o >= 94); if (!ic.length) ic.push(pool('icons')[0]); const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)]; const a = pick(best); let b = pick(best); while (b === a) b = pick(best); return [a, pick(ic), b].map((p) => player(p.id)); }, []);
+  const save = x.saved(), last = x.lastRoom(); const ok = () => { const n = cleanName(name); if (!n) { setNeed('Enter your name so your friends know who is bidding.'); return null; } try { localStorage.setItem('kickbid.name', n); } catch { /* */ } return n; };
+  return <div className="home">
+    <div className="home-top"><Btn tone="soft" onClick={() => setHelp(true)}>How to play</Btn><SoundBtn /></div>
+    <div className="fan" aria-hidden="true">{hero.map((p, i) => <motion.div key={p.id} className={`fan-${i}`} initial={{ y: 260, rotate: 0, opacity: 0 }} animate={{ y: 0, rotate: [-11, 0, 11][i], opacity: 1 }} transition={{ type: 'spring', stiffness: 120, damping: 15, delay: [0.12, 0.32, 0.2][i] }}><PlayerCard p={p} /></motion.div>)}</div>
+    <div className="home-main">
+      <h1 className="logo">Kickbid</h1><p className="lead">Outbid your friends for real players, then watch your teams fight it out.</p>
+      {x.error && <p className="err" role="alert">{x.error}</p>}
+      {x.joining ? <div className="panel joining"><span className="spin" /><p>Finding room {code || last?.code}</p><Btn tone="line" onClick={() => x.leave()}>Cancel</Btn></div> : !on ? <div className="home-cta">
+        <Btn big onClick={() => x.local()}>Play on this device<small>Pass and play, or take on bots</small></Btn><Btn big tone="pink" onClick={() => setOn(true)}>Play online<small>Everyone bids from their own phone</small></Btn>
+        {save && <Btn tone="line" onClick={() => x.resume()}>Continue your saved game</Btn>}{last && <Btn tone="line" onClick={() => { setCode(last.code); void x.join(last.code, last.name); }}>Rejoin room {last.code}</Btn>}
+      </div> : <form className="panel online" onSubmit={(e) => { e.preventDefault(); const n = ok(); if (n && code.length === 5) void x.join(code, n); }}>
+        <label>Your name<input value={name} maxLength={14} autoComplete="nickname" onChange={(e) => { setName(e.target.value); setNeed(''); }} placeholder="Manager name" /></label>{need && <p className="err" role="alert">{need}</p>}
+        <label>Room code<input className="code-in" value={code} maxLength={5} autoCapitalize="characters" autoComplete="off" spellCheck={false} placeholder="ABCDE" onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))} /></label>
+        <Btn type="submit" tone="pink" disabled={code.length !== 5}>Join room</Btn><div className="or"><span>or</span></div><Btn onClick={() => { const n = ok(); if (n) x.host(n); }}>Create a new room</Btn><button type="button" className="link" onClick={() => setOn(false)}>Back</button>
+      </form>}
+      <footer><button type="button" className="link" onClick={() => setCredits(true)}>Data and photo credits</button><span>Unofficial fan game, not affiliated with any club, league or publisher.</span></footer>
+    </div>
+    {help && <Help onClose={() => setHelp(false)} />}{credits && <Credits onClose={() => setCredits(false)} />}
+  </div>;
+}
+function Credits({ onClose }: { onClose: () => void }) {
+  const [c, set] = useState<string[][] | null>(null), [q, setQ] = useState(''); useMemo(() => { fetch(`${import.meta.env.BASE_URL}data/credits.json`).then((r) => r.json()).then(set, () => set([])); }, []);
+  const l = c?.filter((r) => r[0].toLowerCase().includes(q.toLowerCase())) ?? [];
+  return <Sheet title="Data and photo credits" onClose={onClose}><p>Overall ratings and attributes for current players follow the EA SPORTS FC 27 launch ratings (September 2026), via a public community dataset. Icon ratings are our own. Form comes from published 2026-27 statistics up to December 2026. Flags by flagcdn.com.</p><p>Photos are from Wikimedia Commons, cropped to fit the cards, under the licence listed for each.</p><input type="search" placeholder="Find a player" aria-label="Find a player" value={q} onChange={(e) => setQ(e.target.value)} />
+    <ul className="credits">{l.slice(0, q ? 60 : 200).map((r, i) => <li key={i}><b>{r[0]}</b> <a href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(r[1].replace(/ /g, '_'))}`} target="_blank" rel="noreferrer">{r[2] || 'Author on file page'}</a>, {r[4] ? <a href={r[4]} target="_blank" rel="noreferrer">{r[3]}</a> : r[3]}</li>)}</ul>{!q && l.length > 200 && <p>Search to see the other {l.length - 200}.</p>}</Sheet>;
+}

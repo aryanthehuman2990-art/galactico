@@ -1,0 +1,158 @@
+# name|wikipedia title|pos|alts|nation|club|ovr|stats (outfield: pac sho pas dri def phy, keeper: div han kic ref spd pos)
+Lev Yashin|Lev Yashin|GK||Russia|Dynamo Moscow|94|95 90 78 96 60 94
+Gianluigi Buffon|Gianluigi Buffon|GK||Italy|Juventus|92|91 92 74 93 55 93
+Iker Casillas|Iker Casillas|GK||Spain|Real Madrid|91|92 86 72 95 58 89
+Peter Schmeichel|Peter Schmeichel|GK||Denmark|Manchester United|92|92 90 85 93 56 91
+Oliver Kahn|Oliver Kahn|GK||Germany|Bayern Munich|91|91 90 78 92 50 91
+Dino Zoff|Dino Zoff|GK||Italy|Juventus|91|89 93 74 90 50 93
+Edwin van der Sar|Edwin van der Sar|GK||Netherlands|Manchester United|90|89 90 87 89 52 91
+Petr Čech|Petr Čech|GK||Czechia|Chelsea|90|90 89 77 90 51 91
+Gordon Banks|Gordon Banks|GK||England|Stoke City|91|92 90 75 93 52 90
+Sepp Maier|Sepp Maier|GK||Germany|Bayern Munich|90|91 89 76 92 56 88
+David Seaman|David Seaman|GK||England|Arsenal|88|88 89 78 87 48 88
+José Luis Chilavert|José Luis Chilavert|GK||Paraguay|Vélez Sarsfield|87|85 86 92 86 50 88
+Jens Lehmann|Jens Lehmann|GK||Germany|Arsenal|86|86 84 80 88 55 86
+Júlio César|Júlio César (footballer, born September 1979)|GK||Brazil|Inter Milan|88|89 86 76 90 54 87
+Cafu|Cafu|RB|RWB|Brazil|AC Milan|92|91 64 84 85 88 84
+Carlos Alberto|Carlos Alberto Torres|RB|RWB|Brazil|Santos|92|86 74 86 86 90 85
+Philipp Lahm|Philipp Lahm|RB|LB CDM|Germany|Bayern Munich|91|83 59 88 86 91 70
+Javier Zanetti|Javier Zanetti|RB|LB CM|Argentina|Inter Milan|90|85 62 83 85 89 86
+Dani Alves|Dani Alves|RB|RWB|Brazil|Barcelona|90|89 72 88 88 83 76
+Lilian Thuram|Lilian Thuram|RB|CB|France|Juventus|90|86 48 72 74 92 90
+Gary Neville|Gary Neville|RB||England|Manchester United|86|78 48 82 74 88 79
+Giuseppe Bergomi|Giuseppe Bergomi|RB|CB|Italy|Inter Milan|87|78 50 73 71 90 84
+Paolo Maldini|Paolo Maldini|LB|CB|Italy|AC Milan|94|87 55 79 80 96 86
+Roberto Carlos|Roberto Carlos|LB|LWB|Brazil|Real Madrid|92|93 86 85 86 84 87
+Ashley Cole|Ashley Cole|LB|LWB|England|Chelsea|88|89 60 80 82 88 78
+Marcelo|Marcelo (footballer, born 1988)|LB|LWB|Brazil|Real Madrid|89|85 75 88 92 79 76
+Nílton Santos|Nílton Santos|LB|CB|Brazil|Botafogo|91|84 62 83 84 92 83
+Giacinto Facchetti|Giacinto Facchetti|LB|CB|Italy|Inter Milan|91|87 74 80 80 92 88
+Paul Breitner|Paul Breitner|LB|CM|Germany|Bayern Munich|90|84 84 86 85 87 85
+Patrice Evra|Patrice Evra|LB||France|Manchester United|86|86 52 78 80 86 82
+Bixente Lizarazu|Bixente Lizarazu|LB|LWB|France|Bayern Munich|87|89 58 80 83 87 77
+Franz Beckenbauer|Franz Beckenbauer|CB|CDM|Germany|Bayern Munich|95|82 76 92 90 95 84
+Franco Baresi|Franco Baresi|CB||Italy|AC Milan|94|81 42 78 74 96 83
+Bobby Moore|Bobby Moore|CB||England|West Ham United|92|72 53 82 74 95 85
+Alessandro Nesta|Alessandro Nesta|CB||Italy|AC Milan|92|82 41 71 73 95 87
+Fabio Cannavaro|Fabio Cannavaro|CB||Italy|Real Madrid|92|84 43 66 73 95 85
+Sergio Ramos|Sergio Ramos|CB|RB|Spain|Real Madrid|92|79 72 78 76 93 88
+Carles Puyol|Carles Puyol|CB|RB|Spain|Barcelona|91|78 41 68 66 93 91
+Fernando Hierro|Fernando Hierro|CB|CDM|Spain|Real Madrid|90|70 78 84 73 91 87
+Laurent Blanc|Laurent Blanc|CB||France|Manchester United|88|66 73 82 76 90 83
+Marcel Desailly|Marcel Desailly|CB|CDM|France|Chelsea|90|80 52 72 72 92 92
+Rio Ferdinand|Rio Ferdinand|CB||England|Manchester United|89|83 45 76 74 91 84
+John Terry|John Terry|CB||England|Chelsea|89|65 52 72 64 92 89
+Nemanja Vidić|Nemanja Vidić|CB||Serbia|Manchester United|89|68 48 60 62 92 91
+Ronald Koeman|Ronald Koeman|CB|CDM|Netherlands|Barcelona|90|69 89 90 76 88 84
+Jaap Stam|Jaap Stam|CB||Netherlands|Manchester United|89|78 41 63 62 92 94
+Daniel Passarella|Daniel Passarella|CB||Argentina|River Plate|91|78 78 80 76 92 88
+Gaetano Scirea|Gaetano Scirea|CB||Italy|Juventus|91|77 55 82 78 94 79
+Matthias Sammer|Matthias Sammer|CB|CDM CM|Germany|Borussia Dortmund|90|80 74 84 82 91 85
+Giorgio Chiellini|Giorgio Chiellini|CB|LB|Italy|Juventus|89|72 46 60 60 93 90
+Gerard Piqué|Gerard Piqué|CB||Spain|Barcelona|88|64 61 77 71 90 83
+Vincent Kompany|Vincent Kompany|CB||Belgium|Manchester City|88|72 51 66 66 90 89
+Sol Campbell|Sol Campbell|CB||England|Arsenal|87|80 45 60 60 89 92
+Tony Adams|Tony Adams (footballer)|CB||England|Arsenal|87|64 48 66 60 91 88
+Pepe|Pepe (footballer, born 1983)|CB||Portugal|Real Madrid|88|78 52 63 62 90 90
+Lothar Matthäus|Lothar Matthäus|CM|CDM CB|Germany|Bayern Munich|93|88 89 90 86 91 88
+Xavi|Xavi (footballer, born 1980)|CM||Spain|Barcelona|93|75 73 96 92 71 68
+Andrés Iniesta|Andrés Iniesta|CM|LW CAM|Spain|Barcelona|93|81 75 93 95 64 64
+Andrea Pirlo|Andrea Pirlo|CM|CDM|Italy|Juventus|92|66 76 96 90 68 65
+Paul Scholes|Paul Scholes|CM|CAM|England|Manchester United|90|70 86 92 85 67 76
+Steven Gerrard|Steven Gerrard|CM|CAM CDM|England|Liverpool|91|80 89 90 84 80 86
+Frank Lampard|Frank Lampard|CM|CAM|England|Chelsea|90|75 90 87 82 72 82
+Luís Figo|Luís Figo|RW|RM LW|Portugal|Real Madrid|91|88 83 89 93 44 75
+Clarence Seedorf|Clarence Seedorf|CM|CAM|Netherlands|AC Milan|89|82 84 87 88 78 86
+Bobby Charlton|Bobby Charlton|CAM|CM ST|England|Manchester United|93|85 92 90 89 62 76
+Johan Neeskens|Johan Neeskens|CM|CDM|Netherlands|Barcelona|91|86 83 85 84 87 90
+Sócrates|Sócrates|CM|CAM|Brazil|Corinthians|91|75 88 91 88 64 78
+Falcão|Paulo Roberto Falcão|CM|CDM|Brazil|Roma|90|78 82 89 88 80 78
+Michael Ballack|Michael Ballack|CM|CAM CDM|Germany|Chelsea|89|74 88 85 81 80 88
+Pavel Nedvěd|Pavel Nedvěd|LM|CM CAM|Czechia|Juventus|90|88 87 86 87 66 85
+Edgar Davids|Edgar Davids|CDM|CM|Netherlands|Juventus|88|87 70 80 87 87 85
+Luka Modrić (2018)|Luka Modrić|CM|CAM|Croatia|Real Madrid|91|78 77 92 91 74 69
+Toni Kroos|Toni Kroos|CM|CDM|Germany|Real Madrid|91|60 82 95 84 74 70
+Yaya Touré|Yaya Touré|CM|CDM CAM|Ivory Coast|Manchester City|89|79 84 85 85 80 90
+Bastian Schweinsteiger|Bastian Schweinsteiger|CM|CDM|Germany|Bayern Munich|89|73 81 88 83 83 84
+Frank Rijkaard|Frank Rijkaard|CDM|CB CM|Netherlands|AC Milan|91|82 74 84 82 91 89
+Patrick Vieira|Patrick Vieira|CDM|CM|France|Arsenal|91|84 74 83 83 89 92
+Roy Keane|Roy Keane|CDM|CM|Ireland|Manchester United|90|78 73 84 80 89 90
+Claude Makélélé|Claude Makélélé|CDM||France|Chelsea|89|82 49 76 78 92 84
+Didier Deschamps|Didier Deschamps|CDM|CM|France|Juventus|87|77 62 82 76 89 83
+Sergio Busquets|Sergio Busquets|CDM||Spain|Barcelona|90|48 61 87 84 89 80
+Pep Guardiola|Pep Guardiola|CDM|CM|Spain|Barcelona|88|66 62 91 82 82 67
+N'Golo Kanté (2018)|N'Golo Kanté|CDM|CM|France|Chelsea|89|82 66 77 82 90 84
+Xabi Alonso|Xabi Alonso|CDM|CM|Spain|Real Madrid|89|58 80 93 78 84 78
+Gennaro Gattuso|Gennaro Gattuso|CDM||Italy|AC Milan|86|77 52 70 70 88 90
+Fernando Redondo|Fernando Redondo|CDM|CM|Argentina|Real Madrid|89|72 66 89 90 85 80
+Zinedine Zidane|Zinedine Zidane|CAM|CM|France|Real Madrid|95|84 91 95 95 72 85
+Diego Maradona|Diego Maradona|CAM|ST|Argentina|Napoli|97|92 93 92 97 40 76
+Michel Platini|Michel Platini|CAM|CM|France|Juventus|93|81 93 94 90 45 70
+Kaká|Kaká|CAM|LW|Brazil|AC Milan|92|92 88 87 92 39 74
+Zico|Zico (footballer)|CAM|ST|Brazil|Flamengo|93|86 93 92 93 42 68
+Ronaldinho|Ronaldinho|LW|CAM|Brazil|Barcelona|94|91 90 91 95 37 81
+Dennis Bergkamp|Dennis Bergkamp|CAM|ST|Netherlands|Arsenal|91|80 91 89 91 40 72
+Ruud Gullit|Ruud Gullit|CAM|CM ST|Netherlands|AC Milan|92|87 89 88 89 80 88
+Mesut Özil|Mesut Özil|CAM|RW|Germany|Arsenal|88|75 75 93 88 26 58
+Juan Román Riquelme|Juan Román Riquelme|CAM||Argentina|Boca Juniors|89|67 83 93 92 38 68
+Michael Laudrup|Michael Laudrup|CAM|LW ST|Denmark|Barcelona|90|86 84 92 93 36 66
+Gheorghe Hagi|Gheorghe Hagi|CAM|LW|Romania|Galatasaray|90|84 88 91 91 38 68
+Rui Costa|Rui Costa|CAM||Portugal|AC Milan|88|78 81 92 90 45 65
+Deco|Deco|CAM|CM|Portugal|Barcelona|88|76 80 90 90 62 74
+Wesley Sneijder|Wesley Sneijder|CAM|CM|Netherlands|Inter Milan|88|79 88 91 87 47 63
+Cesc Fàbregas|Cesc Fàbregas|CAM|CM|Spain|Arsenal|88|69 79 93 85 60 64
+David Silva|David Silva|CAM|LW CM|Spain|Manchester City|89|73 77 91 91 46 57
+Garrincha|Garrincha|RW|RM|Brazil|Botafogo|93|93 86 88 96 32 68
+George Best|George Best|RW|LW ST|Northern Ireland|Manchester United|93|94 89 84 95 42 70
+Stanley Matthews|Stanley Matthews|RW|RM|England|Blackpool|91|92 80 88 94 35 60
+Jairzinho|Jairzinho|RW|ST|Brazil|Botafogo|92|94 90 81 92 40 80
+David Beckham|David Beckham|RM|CM|England|Manchester United|90|80 86 94 84 62 76
+Arjen Robben|Arjen Robben|RW|LW|Netherlands|Bayern Munich|91|93 88 83 93 35 64
+Franck Ribéry|Franck Ribéry|LW|LM|France|Bayern Munich|90|91 82 87 93 38 64
+Gareth Bale|Gareth Bale|RW|LW ST|Wales|Real Madrid|89|94 88 85 86 58 78
+Eden Hazard|Eden Hazard|LW|CAM|Belgium|Chelsea|90|91 84 86 94 35 67
+Ryan Giggs|Ryan Giggs|LM|LW CM|Wales|Manchester United|89|92 78 86 90 49 66
+Robert Pirès|Robert Pires|LM|LW CAM|France|Arsenal|87|84 85 87 88 47 64
+John Barnes|John Barnes (footballer)|LW|LM|England|Liverpool|88|89 84 84 91 38 74
+Neymar (2015)|Neymar|LW|CAM|Brazil|Barcelona|91|92 85 86 95 31 61
+Hristo Stoichkov|Hristo Stoichkov|LW|ST|Bulgaria|Barcelona|91|91 91 85 90 40 77
+Pelé|Pelé|ST|CAM LW|Brazil|Santos|98|95 96 93 97 60 78
+Johan Cruyff|Johan Cruyff|LW|ST CAM|Netherlands|Ajax|95|92 92 91 95 43 73
+Ronaldo Nazário|Ronaldo (Brazilian footballer)|ST||Brazil|Inter Milan|96|97 95 81 95 45 77
+Ferenc Puskás|Ferenc Puskás|ST|CAM|Hungary|Real Madrid|94|89 95 90 92 45 78
+Alfredo Di Stéfano|Alfredo Di Stéfano|ST|CAM CM|Argentina|Real Madrid|94|89 92 90 91 62 84
+Eusébio|Eusébio|ST|RW|Portugal|Benfica|94|94 94 81 92 41 81
+Gerd Müller|Gerd Müller|ST||Germany|Bayern Munich|94|88 96 73 85 36 80
+Marco van Basten|Marco van Basten|ST||Netherlands|AC Milan|94|86 94 81 90 38 80
+Thierry Henry|Thierry Henry|ST|LW|France|Arsenal|93|95 92 84 92 42 76
+Romário|Romário|ST||Brazil|Barcelona|93|91 94 76 93 33 69
+Kenny Dalglish|Kenny Dalglish|ST|CAM|Scotland|Liverpool|91|82 91 87 88 48 73
+Alan Shearer|Alan Shearer|ST||England|Newcastle United|91|79 93 75 78 46 87
+Eric Cantona|Eric Cantona|ST|CAM|France|Manchester United|90|78 90 86 88 44 82
+Didier Drogba|Didier Drogba|ST||Ivory Coast|Chelsea|90|84 90 74 80 44 91
+Andriy Shevchenko|Andriy Shevchenko|ST||Ukraine|AC Milan|91|91 92 76 87 45 78
+Samuel Eto'o|Samuel Eto'o|ST|RW|Cameroon|Barcelona|91|93 91 76 87 46 78
+Raúl|Raúl (footballer)|ST|CAM|Spain|Real Madrid|91|86 91 84 88 40 70
+Gary Lineker|Gary Lineker|ST||England|Barcelona|89|90 92 70 82 33 68
+Wayne Rooney|Wayne Rooney|ST|CAM|England|Manchester United|90|82 90 86 86 50 88
+Zlatan Ibrahimović|Zlatan Ibrahimović|ST||Sweden|Paris Saint-Germain|91|76 92 83 88 34 87
+Luis Suárez (2016)|Luis Suárez (footballer, born 1987)|ST||Uruguay|Barcelona|92|84 93 82 88 45 84
+Robin van Persie|Robin van Persie|ST|CAM|Netherlands|Arsenal|89|80 92 84 86 34 72
+Sergio Agüero|Sergio Agüero|ST||Argentina|Manchester City|90|86 91 78 89 33 74
+Karim Benzema (2022)|Karim Benzema|ST||France|Real Madrid|91|80 89 84 88 39 78
+Robert Lewandowski (2020)|Robert Lewandowski|ST||Poland|Bayern Munich|92|79 93 79 87 44 83
+Filippo Inzaghi|Filippo Inzaghi|ST||Italy|AC Milan|87|84 91 62 78 28 67
+Fernando Torres|Fernando Torres|ST||Spain|Liverpool|88|91 88 72 84 32 77
+David Villa|David Villa|ST|LW|Spain|Barcelona|89|87 90 78 86 35 66
+Miroslav Klose|Miroslav Klose|ST||Germany|Bayern Munich|88|80 90 70 78 41 83
+Gabriel Batistuta|Gabriel Batistuta|ST||Argentina|Fiorentina|91|84 94 72 80 36 86
+George Weah|George Weah|ST||Liberia|AC Milan|91|94 90 78 89 44 86
+Roberto Baggio|Roberto Baggio|ST|CAM|Italy|Juventus|93|85 92 90 94 35 62
+Francesco Totti|Francesco Totti|ST|CAM|Italy|Roma|91|79 91 91 88 38 77
+Alessandro Del Piero|Alessandro Del Piero|ST|CAM LW|Italy|Juventus|91|83 90 89 91 38 66
+Hugo Sánchez|Hugo Sánchez|ST||Mexico|Real Madrid|90|85 93 74 84 38 77
+Cristiano Ronaldo (2017)|Cristiano Ronaldo|ST|LW|Portugal|Real Madrid|95|92 95 83 91 35 80
+Lionel Messi (2012)|Lionel Messi|RW|ST CAM|Argentina|Barcelona|96|92 94 92 97 32 65
+Peter Shilton|Peter Shilton|GK||England|Nottingham Forest|88|88 89 72 89 48 88
+Djalma Santos|Djalma Santos|RB||Brazil|Palmeiras|91|85 58 82 82 91 86
+Denis Irwin|Denis Irwin|LB|RB|Ireland|Manchester United|86|80 66 83 76 88 73
