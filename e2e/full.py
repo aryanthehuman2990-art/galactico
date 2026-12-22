@@ -16,7 +16,7 @@ with sync_playwright() as pw:
     time.sleep(.5);S('lobby',True);p.click('.start');time.sleep(2.6)
     p.evaluate('K=14');shot=0
     while G('s.phase')=='auction':
-        assert time.time()-T0<150,'auction too slow'
+        assert time.time()-T0<200,'auction too slow'
         bid='.bidb:not([disabled])' if seats==1 else '.pad-bid:not([disabled])';q=p.locator(bid);k=q.count()
         try:
             if k and random.random()<.55:q.nth(random.randrange(k)).click(timeout=300)

@@ -15,7 +15,7 @@ import { buzz, sfx } from './sound';
 
 const NAMES = { r1: 'The League', r2: 'Champions League night', r3: 'The World Cup' };
 const next1 = (s: GameState) => { const st = stageOf(s), r = s.round!; return r.md + 1 < st.days.length ? st.labels[r.md + 1] : null; };
-export function Rounds({ s }: { s: GameState }) { const r = s.round; if (!r) return null; const k = `${s.phase}-${r.stage}-${r.md}`; return <AnimatePresence mode="wait" initial={false}><motion.div key={k} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }} transition={{ duration: 0.22 }}>{r.stage === 'intro' ? <Intro s={s} /> : r.stage === 'play' ? <Play s={s} /> : r.stage === 'results' ? <Results s={s} /> : <Wrap s={s} />}</motion.div></AnimatePresence>; }
+export function Rounds({ s }: { s: GameState }) { const r = s.round; if (!r) return null; const k = `${s.phase}-${r.stage}-${r.md}`; return <motion.div key={k} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.22 }}>{r.stage === 'intro' ? <Intro s={s} /> : r.stage === 'play' ? <Play s={s} /> : r.stage === 'results' ? <Results s={s} /> : <Wrap s={s} />}</motion.div>; }
 function Go({ label, sub, act }: { label: string; sub?: string; act?: () => void }) { const x = useSession(); const h = x.s!.managers.find((m) => m.client === x.s!.hostClient); return x.isHost ? <Btn big onClick={act ?? (() => x.act({ t: 'next' }))}>{label}{sub && <small>{sub}</small>}</Btn> : <p className="waiting"><span className="spin" />Waiting for {h?.name ?? 'the host'} to continue</p>; }
 export function Badge({ t, size = 30 }: { t: TeamSheet; size?: number }) { return <span className="badge"><Shirt kit={t.kit} size={size} />{t.flag && size >= 34 && <Flag nat={t.flag} w={Math.round(size * 0.42)} />}</span>; }
 
@@ -60,7 +60,7 @@ function Match({ s, f, st, label }: { s: GameState; f: Fixture; st: Stage; label
   const t = tr.current; const sc = goalsBy(m, t); const lines = useMemo(() => say(T, m, t), [ix]); const cur = m.events[eventAt(m, t)]; const over = t >= cur.t + cur.d; const goal = cur.r === 'goal' && cur.k !== 'spot' && over; const scorer = goal ? T[cur.side].men[cur.i] : null;
   const pens = m.events.filter((e) => e.k === 'spot' && e.t + e.d <= t); const inPens = pens.length > 0 || cur.note === 'PENS'; const pool = s.settings.pool;
   const sh = [0, 1].map((sd) => m.events.filter((e) => e.xg !== undefined && e.side === sd && e.t + e.d <= t)); const hold = [0, 0]; for (const e of m.events) { if (e.t > t) break; if (e.k !== 'whistle') hold[e.side] += e.d; } const ps = Math.round((100 * hold[0]) / Math.max(0.01, hold[0] + hold[1]));
-  const note = cur.k === 'whistle' && cur.note !== 'KO' ? { HT: 'Half time', FT: 'Full time', ET: 'Extra time', AET: 'Full time', PENS: 'Penalties' }[cur.note as 'HT'] : null;
+  const note = cur.k === 'whistle' && cur.note !== 'KO' ? { HT: 'Half time', FT: 'Full time', ET: 'Extra time', AET: 'Full time', PENS: 'Penalties' }[cur.note as 'HT'] + (m.pens && pens.length && cur.note !== 'PENS' ? `. ${T[outcome(m) as 0 | 1].name} win on penalties` : '') : null;
   const facePl = scorer && T[cur.side].mid ? get(scorer.pid, pool) : null;
   return <div className="match">
     <div className="board"><div className="bt"><Badge t={T[0]} size={40} /><b>{T[0].name}</b></div><div className="bs"><strong>{sc[0]}<i>-</i>{sc[1]}</strong><span><b ref={clk as any}>0′</b> {label}</span></div><div className="bt r"><Badge t={T[1]} size={40} /><b>{T[1].name}</b></div></div>
@@ -93,7 +93,7 @@ function Results({ s }: { s: GameState }) {
   useEffect(() => { if (champ) sfx.fanfare(); }, []);
   return <div className="results">{champ && <div className="champ"><Confetti /><Shirt kit={champ.kit} size={110} /><h1>{champ.name} win the World Cup</h1></div>}<h1 className={champ ? 'hid' : ''}>{st.labels[r.md]}</h1>
     <div className="res-g"><section>{!ours.length && <p className="note">None of your teams are still in it. Here’s how the rest played out.</p>}{sorted.map((f) => <Score key={f.id} st={st} f={f} pool={pool} open />)}
-      {rest.length > 0 && (ours.length ? <button type="button" className="link" onClick={() => setAll(!all)}>{all ? 'Hide other results' : `Show ${rest.length} other results`}</button> : null)}{(all || !ours.length) && <div className="rest">{rest.map((f) => <Score key={f.id} st={st} f={f} pool={pool} />)}</div>}</section>
+      {rest.length > 0 && (ours.length ? <button type="button" className="link" onClick={() => setAll(!all)}>{all ? 'Hide other results' : `Show ${rest.length} other result${rest.length === 1 ? '' : 's'}`}</button> : null)}{(all || !ours.length) && <div className="rest">{rest.map((f) => <Score key={f.id} st={st} f={f} pool={pool} />)}</div>}</section>
       <section>{s.phase === 'r1' && <Table s={s} st={st} md={r.md} />}{s.phase === 'r2' && <><p className="key"><i className="k1" />Top 8 <i className="k2" />9 to 24</p><Table s={s} st={st} md={r.md} cut={[8, 24]} /></>}{s.phase === 'r3' && !ko && myGroup.map((q) => <div key={q.i} className="grp"><h3>Group {'ABCDEFGH'[q.i]}</h3><Table s={s} st={st} md={r.md} group={q.i} cut={[2]} /></div>)}{ko && <Bracket st={st} md={r.md} />}</section></div>
     <div className="foot"><Go label={n ? (upcoming ? `Play ${n.toLowerCase()}` : `See ${n.toLowerCase()} results`) : 'See how the round finished'} />{x.isHost && n && <button type="button" className="link" onClick={() => x.act({ t: 'skipRound' })}>Skip to the end of this round</button>}</div></div>;
 }
@@ -107,3 +107,4 @@ function Wrap({ s }: { s: GameState }) {
     <div className="foot"><Go label={id === 'r1' ? 'On to the Champions League' : id === 'r2' ? 'On to the World Cup' : 'Crown the champion'} /></div></div>;
 }
 export const ord = (n: number) => `${n}${n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`;
+if (location.search.includes('debug')) (window as any).kbs = { stageOf, watchable };

@@ -8,6 +8,7 @@ import { plan } from '../src/core/bots';
 import { season, table } from '../src/core/season';
 import type { GameState, Level, Manager, PoolId } from '../src/core/types';
 
+fs.mkdirSync('data-raw', { recursive: true });
 const log = (...a: unknown[]) => fs.appendFileSync('data-raw/balance.log', a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)).join(' ') + '\n');
 beforeAll(() => install(JSON.parse(fs.readFileSync('public/data/game.json', 'utf8'))));
 const T = (i: number): TeamSheet => { const c = world().clubs[i]; return sheet('c' + i, c.name, c.short, c.kit, c.xi, c.f); };

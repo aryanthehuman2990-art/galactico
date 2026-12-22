@@ -25,9 +25,9 @@ export function App() {
   const scene = !s ? 'home' : s.phase.startsWith('r') ? 'rounds' : s.phase;
   return <MotionConfig reducedMotion="user"><div className={`app scene-${scene}`}>
     {s && <TopBar />}
-    <AnimatePresence mode="wait" initial={false}><motion.main key={scene} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} transition={{ duration: 0.28, ease: [0.2, 0.9, 0.3, 1] }}>
+    <motion.main key={scene} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease: [0.2, 0.9, 0.3, 1] }}>
       {!s && <Home />}{s?.phase === 'lobby' && <Lobby s={s} />}{s?.phase === 'auction' && <Auction s={s} />}{s?.phase === 'lineup' && <Lineup s={s} />}{s && scene === 'rounds' && <Rounds s={s} />}{s?.phase === 'done' && <Finale s={s} />}
-    </motion.main></AnimatePresence>
+    </motion.main>
     {s?.mode === 'online' && s.phase !== 'lobby' && <Emotes />}
   </div></MotionConfig>;
 }
