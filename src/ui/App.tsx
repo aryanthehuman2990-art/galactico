@@ -36,12 +36,12 @@ function TopBar() {
   const x = useSession(); const s = x.s!; const [q, setQ] = useState(false); const [help, setHelp] = useState(false);
   const title = { lobby: 'Lobby', auction: 'Auction', lineup: 'Team sheet', r1: 'Round 1', r2: 'Round 2', r3: 'Round 3', done: 'Full time' }[s.phase];
   const host = s.managers.find((m) => m.client === s.hostClient);
-  return <><header className="top"><button type="button" className="logo sm" onClick={() => setQ(true)} aria-label="Leave game">Kickbid</button><b>{title}</b><div className="top-r">
+  return <><header className="top"><button type="button" className="logo sm" onClick={() => setQ(true)} aria-label="Leave game">Galactico</button><b>{title}</b><div className="top-r">
     {s.mode === 'online' && <span className={`net is-${x.link}`} title={x.link === 'online' ? 'Connected' : 'Reconnecting'}>{s.code}</span>}<button type="button" className="icon-btn" aria-label="How to play" onClick={() => setHelp(true)}><b aria-hidden="true">?</b></button><SoundBtn /></div></header>
     {s.mode === 'online' && x.link !== 'online' && <div className="banner">Connection lost. Reconnecting…</div>}
     {x.hostLost && x.link === 'online' && <div className="banner">{host?.name ?? 'The host'} dropped out. Someone else takes over in a few seconds.</div>}
     {help && <Help onClose={() => setHelp(false)} />}
-    {q && <Sheet title="Leave this game?" onClose={() => setQ(false)}><p>{s.mode === 'online' ? 'You can rejoin from the home screen with the same code.' : 'This game will be discarded.'}</p><div className="row"><Btn tone="pink" onClick={() => { const c = s.mode === 'online' ? { code: s.code, client: x.client, name: x.me?.name ?? '', at: Date.now() } : null; x.leave(); if (c) try { localStorage.setItem('kickbid.room', JSON.stringify(c)); } catch { /* */ } history.replaceState(null, '', location.pathname); }}>Leave game</Btn><Btn tone="line" onClick={() => setQ(false)}>Keep playing</Btn></div></Sheet>}</>;
+    {q && <Sheet title="Leave this game?" onClose={() => setQ(false)}><p>{s.mode === 'online' ? 'You can rejoin from the home screen with the same code.' : 'This game will be discarded.'}</p><div className="row"><Btn tone="pink" onClick={() => { const c = s.mode === 'online' ? { code: s.code, client: x.client, name: x.me?.name ?? '', at: Date.now() } : null; x.leave(); if (c) try { localStorage.setItem('galactico.room', JSON.stringify(c)); } catch { /* */ } history.replaceState(null, '', location.pathname); }}>Leave game</Btn><Btn tone="line" onClick={() => setQ(false)}>Keep playing</Btn></div></Sheet>}</>;
 }
 export function Help({ onClose }: { onClose: () => void }) {
   return <Sheet title="How to play" onClose={onClose}><ol className="help">

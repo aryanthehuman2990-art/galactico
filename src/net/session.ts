@@ -6,7 +6,7 @@ import type { Bus, Link } from './bus';
 
 type Msg = { k: 'state'; s: GameState; now: number } | { k: 'hb'; v: number; epoch: number; host: string; now: number } | { k: 'hi'; name?: string; join?: boolean; v?: number } | { k: 'act'; a: Action } | { k: 'emote'; e: string; mid: string } | { k: 'no'; to: string; why: string };
 export interface Emote { id: number; e: string; mid: string }
-const SAVE = 'kickbid.save', ROOM = 'kickbid.room', HOSTED = 'kickbid.hosted';
+const SAVE = 'galactico.save', ROOM = 'galactico.room', HOSTED = 'galactico.hosted';
 const tab = { get(k: string) { try { return JSON.parse(sessionStorage.getItem(k) ?? 'null'); } catch { return null; } }, set(k: string, v: unknown) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch { /* full */ } }, del(k: string) { try { sessionStorage.removeItem(k); } catch { /* */ } } };
 const store = { get(k: string) { try { return JSON.parse(localStorage.getItem(k) ?? 'null'); } catch { return null; } }, set(k: string, v: unknown) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } }, del(k: string) { try { localStorage.removeItem(k); } catch { /* */ } } };
 
@@ -35,7 +35,7 @@ class Session {
   async join(code: string, name: string) {
     this.reset(); const g = this.gen; this.name = name; this.joining = true; this.joinAt = Date.now(); this.emit();
     // same seat as before, unless another window of this browser is sitting in it
-    const x = this.lastRoom(); let c = x?.code === code ? x.client : ''; if (c) try { const l = await navigator.locks.query(); if (l.held?.some((k) => k.name === 'kickbid.' + c)) c = ''; } catch { /* no lock support */ }
+    const x = this.lastRoom(); let c = x?.code === code ? x.client : ''; if (c) try { const l = await navigator.locks.query(); if (l.held?.some((k) => k.name === 'galactico.' + c)) c = ''; } catch { /* no lock support */ }
     if (g !== this.gen) return; this.client = c || uid(); const h = tab.get(HOSTED);
     if (c && h && h.s.code === code && h.s.hostClient === c && h.s.build === __BUILD__) { this.s = h.s; shift(this.s!, Date.now() - h.at); this.s!.v++; this.joining = false; }
     this.open(code); this.loop(); this.emit();
@@ -43,7 +43,7 @@ class Session {
   leave() { if (this.s?.mode === 'online' || this.joining) { store.del(ROOM); tab.del(ROOM); tab.del(HOSTED); } if (this.s?.mode === 'local') store.del(SAVE); this.reset(); this.emit(); }
   private reset() { this.gen++; this.free?.(); this.free = null; this.bus?.close(); this.bus = null; this.stop?.(); this.stop = null; this.s = null; this.joining = false; this.error = ''; this.plans.clear(); this.offs = []; this.offset = 0; this.seen.clear(); this.link = 'connecting'; this.hostLost = false; this.emotes = []; this.lastHost = Date.now(); }
   private open(code: string) { store.set(ROOM, { code, client: this.client, name: this.name, at: Date.now() }); const g = this.gen, me = this.client; tab.set(ROOM, { code, client: me, name: this.name, at: Date.now() });
-    try { void navigator.locks.request('kickbid.' + me, () => new Promise<void>((r) => { if (g !== this.gen) r(); else this.free = r; })); } catch { /* no lock support */ }
+    try { void navigator.locks.request('galactico.' + me, () => new Promise<void>((r) => { if (g !== this.gen) r(); else this.free = r; })); } catch { /* no lock support */ }
     import('./bus').then(({ Bus }) => { if (g !== this.gen) return; this.bus = new Bus(code, me, (f, b) => this.recv(f, b), (l) => { this.link = l; if (l === 'online') { if (this.isHost) this.cast(); else this.hello(); } this.emit(); }); if (this.isHost) this.bus.direct('host', this.s!.epoch); }, () => { this.error = 'The online part of the game did not load. Check your connection and refresh.'; this.joining = false; this.emit(); }); }
   private hello() { this.lastHi = Date.now(); void this.bus?.send({ k: 'hi', name: this.name, join: !this.s || !this.me, v: this.s?.v } satisfies Msg); }
 

@@ -1,7 +1,7 @@
 /** All sound is synthesised, so there is nothing to download. */
-let ctx: AudioContext | null = null; let muted = (() => { try { return localStorage.getItem('kickbid.mute') === '1'; } catch { return false; } })();
+let ctx: AudioContext | null = null; let muted = (() => { try { return localStorage.getItem('galactico.mute') === '1'; } catch { return false; } })();
 export const isMuted = () => muted;
-export const setMuted = (m: boolean) => { muted = m; try { localStorage.setItem('kickbid.mute', m ? '1' : '0'); } catch { /* */ } };
+export const setMuted = (m: boolean) => { muted = m; try { localStorage.setItem('galactico.mute', m ? '1' : '0'); } catch { /* */ } };
 export const unlock = () => { try { ctx ??= new AudioContext(); if (ctx.state === 'suspended') void ctx.resume(); } catch { /* no audio */ } };
 function tone(f: number, d: number, o: { type?: OscillatorType; v?: number; at?: number; to?: number } = {}) {
   if (!ctx || muted) return; const t = ctx.currentTime + (o.at ?? 0), g = ctx.createGain(), s = ctx.createOscillator(); s.type = o.type ?? 'triangle'; s.frequency.setValueAtTime(f, t); if (o.to) s.frequency.exponentialRampToValueAtTime(o.to, t + d);

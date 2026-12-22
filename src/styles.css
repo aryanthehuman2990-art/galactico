@@ -112,3 +112,5 @@ h1{font-size:clamp(1.9rem,6vw,3.2rem);text-wrap:balance}h2{font-size:1.5rem}h2 s
 @media(orientation:landscape) and (max-height:520px){.match .bt b{font-size:.74rem}.match .bs span{font-size:.64rem;white-space:normal}.match .bt{gap:4px}.match .bt .flag{display:none}.lines{overflow:hidden}}
 .pads{grid-template-columns:repeat(2,minmax(0,1fr))}.desk,.log,.feed{grid-template-columns:minmax(0,1fr)}
 @media(max-width:899px) and (orientation:portrait){.auction,.lineup,.play,.results,.wrap,.match,.lobby,.finale{grid-template-columns:minmax(0,1fr)}}
+.logo{font-size:min(11.6vw,4.6rem)}.logo.sm{font-size:1.4rem}.home-main{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.logo:not(.sm){font-size:min(4.9vw,4.4rem)}.home-main .lead{max-width:25rem}}@media(min-width:900px) and (max-width:1199px){.fan{scale:.72;transform-origin:70% 50%;translate:4%}.home-cta{max-width:min(460px,36vw)}.home-main footer span{max-width:36vw}}

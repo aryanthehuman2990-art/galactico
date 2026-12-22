@@ -14,8 +14,8 @@ export class Bus {
   private seen = new Set<string>(); private key!: Promise<CryptoKey>; private topic: string; private dead = false; private hostEpoch = 0; private peerTimer = 0;
   link: Link = 'connecting'; n = 0;
   constructor(private code: string, private me: string, private onMsg: (from: string, body: any) => void, private onLink: (l: Link) => void) {
-    this.topic = `kickbid/2/${hash('room', code).toString(36)}${hash(code, 'x').toString(36)}`;
-    this.key = crypto.subtle.digest('SHA-256', new TextEncoder().encode('kickbid:' + code)).then((h) => crypto.subtle.importKey('raw', h, 'AES-GCM', false, ['encrypt', 'decrypt']));
+    this.topic = `galactico/2/${hash('room', code).toString(36)}${hash(code, 'x').toString(36)}`;
+    this.key = crypto.subtle.digest('SHA-256', new TextEncoder().encode('galactico:' + code)).then((h) => crypto.subtle.importKey('raw', h, 'AES-GCM', false, ['encrypt', 'decrypt']));
     for (const url of RELAYS) {
       const c = mqtt.connect(url, { clientId: 'kb' + Math.random().toString(36).slice(2, 12), keepalive: 20, reconnectPeriod: 2500, connectTimeout: 9000, clean: true });
       c.on('connect', () => { c.subscribe(this.topic, { qos: 0 }, () => this.update()); }); c.on('close', () => this.update()); c.on('error', () => this.update());
@@ -40,7 +40,7 @@ export class Bus {
     const enc = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await this.key, new TextEncoder().encode(JSON.stringify(m)))); const out = new Uint8Array(12 + enc.length); out.set(iv); out.set(enc, 12);
     for (const c of this.mq) if (c.connected) c.publish(this.topic, out as any, { qos: 0 }); for (const c of this.conns) if (c.open) c.send(out);
   }
-  private pid(epoch: number) { return `kickbid2-${hash('peer', this.code).toString(36)}-${epoch}`; }
+  private pid(epoch: number) { return `galactico2-${hash('peer', this.code).toString(36)}-${epoch}`; }
   /** Host: accept direct connections. Guests: dial the host of this epoch. Failure is harmless, relays carry on. */
   direct(role: 'host' | 'guest', epoch: number) {
     clearTimeout(this.peerTimer); this.peer?.destroy(); this.conns.clear(); this.hostEpoch = role === 'host' ? epoch : 0; if (this.dead) return;

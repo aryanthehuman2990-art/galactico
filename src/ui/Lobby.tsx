@@ -11,7 +11,7 @@ import { Face } from './Card';
 export function Lobby({ s }: { s: GameState }) {
   const x = useSession(); const host = x.isHost; const st = s.settings; const [kit, setKit] = useState<string | null>(null), [copied, setCopied] = useState(false);
   const total = s.managers.length + st.bots; const link = `${location.origin}${location.pathname}?room=${s.code}`;
-  const share = async () => { const d = { title: 'Kickbid', text: `Join my football auction. Room code ${s.code}`, url: link }; try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share(d); else { await navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 1800); } } catch { /* cancelled */ } };
+  const share = async () => { const d = { title: 'Galactico', text: `Join my football auction. Room code ${s.code}`, url: link }; try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share(d); else { await navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 1800); } } catch { /* cancelled */ } };
   const faces = useMemo(() => Object.fromEntries(POOLS.map((p) => [p.id, pool(p.id).filter((q) => q.img).sort((a, b) => (p.id === 'form' ? (b.f ?? 0) - (a.f ?? 0) : 0) || b.o - a.o).slice(0, 4)])), []);
   const editing = s.managers.find((m) => m.id === kit); const mine = (m: Manager) => s.mode === 'local' || m.client === x.client;
   const start = <Btn big className="start" disabled={total < 2} onClick={() => x.act({ t: 'start' })}>Start the auction<small>{total < 2 ? 'Add another player or a bot' : `${total} managers, €${st.budget}M each`}</small></Btn>;

@@ -1,4 +1,4 @@
-# Kickbid
+# Galactico
 
 A football auction party game for the browser. Bid for real players, pick a formation, then watch your teams play a league, a Champions League league phase and a World Cup.
 

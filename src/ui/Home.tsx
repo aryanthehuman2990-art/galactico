@@ -7,17 +7,17 @@ import { Btn, Sheet } from './bits';
 import { PlayerCard } from './Card';
 import { Help, SoundBtn } from './App';
 
-const saved = () => { try { return localStorage.getItem('kickbid.name') ?? ''; } catch { return ''; } };
+const saved = () => { try { return localStorage.getItem('galactico.name') ?? ''; } catch { return ''; } };
 export function Home() {
   const x = useSession(); const url = useMemo(() => (new URLSearchParams(location.search).get('room') ?? '').toUpperCase().slice(0, 5), []);
   const [name, setName] = useState(saved), [code, setCode] = useState(url), [on, setOn] = useState(!!url), [help, setHelp] = useState(false), [credits, setCredits] = useState(false), [need, setNeed] = useState('');
-  const hero = useMemo(() => { const best = pool('all').filter((p) => p.img && p.o >= 89); const ic = pool('icons').filter((p) => p.img && p.o >= 94); if (!ic.length) ic.push(pool('icons')[0]); const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)]; const a = pick(best); let b = pick(best); while (b === a) b = pick(best); return [a, pick(ic), b].map((p) => player(p.id)); }, []);
-  const save = x.saved(), last = x.lastRoom(); const ok = () => { const n = cleanName(name); if (!n) { setNeed('Enter your name so your friends know who is bidding.'); return null; } try { localStorage.setItem('kickbid.name', n); } catch { /* */ } return n; };
+  const hero = useMemo(() => { const best = pool('all').filter((p) => p.img && p.o >= 89); const ic = pool('icons').filter((p) => p.img && p.o >= 94); if (!ic.length) ic.push(pool('icons')[0]); const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)]; const i = pick(ic), cur = best.filter((p) => p.n !== i.n); const a = pick(cur); let b = pick(cur); while (b === a) b = pick(cur); return [a, i, b].map((p) => player(p.id)); }, []);
+  const save = x.saved(), last = x.lastRoom(); const ok = () => { const n = cleanName(name); if (!n) { setNeed('Enter your name so your friends know who is bidding.'); return null; } try { localStorage.setItem('galactico.name', n); } catch { /* */ } return n; };
   return <div className="home">
     <div className="home-top"><Btn tone="soft" onClick={() => setHelp(true)}>How to play</Btn><SoundBtn /></div>
     <div className="fan" aria-hidden="true">{hero.map((p, i) => <motion.div key={p.id} className={`fan-${i}`} initial={{ y: 260, rotate: 0, opacity: 0 }} animate={{ y: 0, rotate: [-11, 0, 11][i], opacity: 1 }} transition={{ type: 'spring', stiffness: 120, damping: 15, delay: [0.12, 0.32, 0.2][i] }}><PlayerCard p={p} /></motion.div>)}</div>
     <div className="home-main">
-      <h1 className="logo">Kickbid</h1><p className="lead">Outbid your friends for real players, then watch your teams fight it out.</p>
+      <h1 className="logo">Galactico</h1><p className="lead">Outbid your friends for real players, then watch your teams fight it out.</p>
       {x.error && <p className="err" role="alert">{x.error}</p>}
       {x.joining ? <div className="panel joining"><span className="spin" /><p>Finding room {code || last?.code}</p><Btn tone="line" onClick={() => x.leave()}>Cancel</Btn></div> : !on ? <div className="home-cta">
         <Btn big onClick={() => x.local()}>Play on this device<small>Pass and play, or take on bots</small></Btn><Btn big tone="pink" onClick={() => setOn(true)}>Play online<small>Everyone bids from their own phone</small></Btn>
