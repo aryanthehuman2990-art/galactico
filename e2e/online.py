@@ -14,7 +14,13 @@ def same(P,why):
     f="JSON.stringify([s.v,s.phase,s.managers.map(m=>[m.name,m.budget,m.squad,m.lineup,m.formation,m.ready]),s.lot&&[s.lot.n,s.lot.price,s.lot.leader,s.lot.passed],s.round&&[s.round.stage,s.round.md]])"
     until(lambda:len({G(p,f) for p in P})==1,12,'sync '+why);log('in sync:',why)
 with sync_playwright() as pw:
-    b=launch(pw);url=serve();U=url+'?debug';H=b.new_context(**DESK).new_page();P=[H];H.set_default_timeout(12000);watch(H,errs,'host ')
+    b=launch(pw);url=serve()
+    if os.environ.get('RELAY'):
+        mk=b.new_context
+        def nc(**k):
+            c=mk(**k);c.route('**/*peerjs.com/**',lambda r:r.abort());return c
+        b.new_context=nc
+    U=url+'?debug';H=b.new_context(**DESK).new_page();P=[H];H.set_default_timeout(12000);watch(H,errs,'host ')
     H.goto(U);H.click('text=Play online');H.fill('input[autocomplete=nickname]','Hosty');H.click('text=Create a new room');H.wait_for_selector('.roomcode strong');code=''.join(H.locator('.roomcode span').all_inner_texts());log('room',code,H.locator('.net').get_attribute('class'))
     for i in range(ng):
         p=b.new_context(**PHONE).new_page();p.set_default_timeout(25000);watch(p,errs,f'g{i} ');p.goto(f'{U}&room={code}');p.fill('input[autocomplete=nickname]',f'Guest {i+1}');t=time.time();p.click('text=Join room');p.wait_for_selector('.lobby');log(f'guest {i+1} in after {time.time()-t:.1f}s');P.append(p)

@@ -110,3 +110,5 @@ h1{font-size:clamp(1.9rem,6vw,3.2rem);text-wrap:balance}h2{font-size:1.5rem}h2 s
 .match{grid-template:"turf board" auto "turf pens" auto "turf feed" 1fr/minmax(0,1.75fr) minmax(0,1fr)}.match .board{grid-area:board;padding:7px 8px}.match .board .shirt{width:26px;height:26px}.match .bs strong{font-size:1.7rem}.match .pens{grid-area:pens}.match .feed{grid-area:feed;max-height:calc(100dvh - 150px);overflow:hidden}.match .turf{grid-area:turf;min-height:0;height:calc(100dvh - 24px)}.line-pitch .pitch{height:auto}}
 .call{max-width:86%;text-align:center}
 @media(orientation:landscape) and (max-height:520px){.match .bt b{font-size:.74rem}.match .bs span{font-size:.64rem;white-space:normal}.match .bt{gap:4px}.match .bt .flag{display:none}.lines{overflow:hidden}}
+.pads{grid-template-columns:repeat(2,minmax(0,1fr))}.desk,.log,.feed{grid-template-columns:minmax(0,1fr)}
+@media(max-width:899px) and (orientation:portrait){.auction,.lineup,.play,.results,.wrap,.match,.lobby,.finale{grid-template-columns:minmax(0,1fr)}}

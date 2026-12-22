@@ -5,7 +5,7 @@ from PIL import Image
 H=os.path.dirname(os.path.abspath(__file__));R=os.path.join(H,'..')
 UA={'User-Agent':'FootballAuctionHobbyGame/1.0'}
 c=json.load(urllib.request.urlopen(urllib.request.Request('https://flagcdn.com/en/codes.json',headers=UA)));m={v:k for k,v in c.items()}
-m.update({'Ivory Coast':'ci','Ireland':'ie','Bosnia & Herzegovina':'ba','DR Congo':'cd','Cape Verde Islands':'cv','Cape Verde':'cv','Czechia':'cz','Turkey':'tr','Curaçao':'cw','Congo':'cg','Türkiye':'tr'})
+m.update({'Georgia':'ge','Ivory Coast':'ci','Ireland':'ie','Bosnia & Herzegovina':'ba','DR Congo':'cd','Cape Verde Islands':'cv','Cape Verde':'cv','Czechia':'cz','Turkey':'tr','Curaçao':'cw','Congo':'cg','Türkiye':'tr'})
 json.dump(m,open(R+'/data-raw/flagcodes.json','w'))
 s=json.load(open(R+'/data-raw/selected.json',encoding='utf8'));n={p['nat'] for p in s['players']+s['icons']}|{'Slovakia','Azerbaijan','Austria','Greece','Norway','Mexico','Ecuador','Scotland','Wales','Mali','Canada','Paraguay','Hungary','Czechia','Poland','Nigeria','Ghana','Algeria','Cameroon','Japan','South Korea','United States','Serbia','Ukraine','Sweden'}
 print('unknown',[x for x in n if x not in m]);os.makedirs(R+'/public/flags',exist_ok=True)

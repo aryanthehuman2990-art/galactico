@@ -19,7 +19,7 @@ export function PlayerCard({ p, pool, className = '' }: { p: Player; pool?: Pool
       <h3 style={{ fontSize: `${Math.min(12.6, Math.max(6.2, 116 / nm.length))}cqw`, fontVariationSettings: `"wdth" ${nm.length > 15 ? 82 : nm.length > 10 ? 92 : 106}` }}>{nm}</h3>
       <p className="card-meta"><Flag nat={p.nat} /><span className="club">{p.c}</span>{p.a.length > 0 && <span className="alts">also {p.a.slice(0, 2).join(', ')}</span>}</p>
       <dl>{L.map((l, i) => <div key={l}><dt>{l}</dt><dd>{p.s[i]}</dd><i style={{ width: `${Math.max(4, (p.s[i] - 25) * 1.35)}%` }} /></div>)}</dl>
-      <p className="card-form">{p.icon ? 'Icon, rated at his peak' : p.f !== undefined ? <><b>{p.f.toFixed(1)}</b> form{s ? `: ${s}` : ''}</> : 'No form data this season'}</p>
+      <p className="card-form">{p.icon ? 'Icon, rated at his peak' : p.f !== undefined ? <><b>{p.f.toFixed(1)}</b> form{s ? `: ${s}` : ''}</> : p.full || nm}</p>
     </div>
   </article>;
 }
