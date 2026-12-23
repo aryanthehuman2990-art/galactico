@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useMemo, useState } from 'react';
-import { pool, POOLS } from '../core/data';
+import { leagueFor, LEAGUES, pool, POOLS } from '../core/data';
 import { BUDGETS, MAX_MANAGERS, TIMERS } from '../core/game';
 import { KITS } from '../core/kits';
 import type { GameState, Manager } from '../core/types';
@@ -34,7 +34,10 @@ export function Lobby({ s }: { s: GameState }) {
     <section className="lobby-r">
       <h2>Player pool</h2>
       <div className="pools" role="radiogroup" aria-label="Player pool">{POOLS.map((p) => <button type="button" role="radio" aria-checked={st.pool === p.id} disabled={!host} key={p.id} className={`pool p-${p.id}${st.pool === p.id ? ' on' : ''}`} onClick={() => x.act({ t: 'settings', s: { pool: p.id } })}><span className="pool-f">{faces[p.id].map((f) => <Face key={f.id} p={f} />)}</span><b>{p.name}</b><small>{p.blurb}</small></button>)}</div>
+      <h2>League for round 1</h2>
+      <div className="lgs" role="radiogroup" aria-label="Round 1 league">{LEAGUES.map((l) => { const on = leagueFor(st.league, st.pool) === l.id; return <button type="button" role="radio" aria-checked={on} disabled={!host} key={l.id} className={`lg l-${l.id}${on ? ' on' : ''}`} onClick={() => x.act({ t: 'settings', s: { league: l.id } })}><b>{l.name}</b><small>{l.blurb}</small></button>; })}</div>
       <div className="opts">
+        <div><h3>League season</h3><Seg label="League season" value={st.season} disabled={!host} options={[{ v: 'short', l: `Short, ${Math.max(10, total + 6 + (total % 2))} teams` }, { v: 'full', l: 'Full league' }]} onChange={(v) => x.act({ t: 'settings', s: { season: v } })} /></div>
         <div><h3>AI bots</h3><div className="stepper"><button type="button" aria-label="Fewer bots" disabled={!host || st.bots <= 0} onClick={() => x.act({ t: 'settings', s: { bots: st.bots - 1 } })}>−</button><output>{st.bots === 0 ? 'None' : st.bots}</output><button type="button" aria-label="More bots" disabled={!host || total >= MAX_MANAGERS} onClick={() => x.act({ t: 'settings', s: { bots: st.bots + 1 } })}>+</button></div></div>
         <div className={st.bots ? '' : 'mute'}><h3>Bot difficulty</h3><Seg label="Bot difficulty" value={st.level} disabled={!host || !st.bots} options={[{ v: 'easy', l: 'Easy' }, { v: 'medium', l: 'Medium' }, { v: 'hard', l: 'Hard' }]} onChange={(v) => x.act({ t: 'settings', s: { level: v } })} /></div>
         <div><h3>Bid clock</h3><Seg label="Bid clock" value={st.timer} disabled={!host} options={TIMERS.map((v) => ({ v, l: `${v}s` }))} onChange={(v) => x.act({ t: 'settings', s: { timer: v } })} /></div>

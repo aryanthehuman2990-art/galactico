@@ -1,12 +1,13 @@
 import { motion } from 'motion/react';
 import { useMemo } from 'react';
 import { marketValue } from '../core/bots';
-import { get } from '../core/data';
+import { get, leagueName } from '../core/data';
 import { scorers, season } from '../core/season';
 import type { GameState } from '../core/types';
 import { useSession } from '../net/session';
 import { Btn, Confetti, Shirt, eur } from './bits';
 import { Face } from './Card';
+import { nav } from './nav';
 import { ord } from './Rounds';
 
 
@@ -21,7 +22,8 @@ export function Finale({ s }: { s: GameState }) {
   }, []);
   return <div className="finale"><Confetti n={220} />
     <motion.div className="fin-top" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 120, damping: 13 }}><Shirt kit={w.kit} size={190} num={1} /><h1>{w.name} wins the night</h1><p className="lead">{z.points.get(w.id)!.total} points across three rounds</p></motion.div>
-    <ol className="pts fin">{rank.map((m, i) => { const p = z.points.get(m.id)!; return <motion.li key={m.id} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 + i * 0.08 }}><span className="pn">{i + 1}</span><Shirt kit={m.kit} size={42} /><span><b>{m.name}</b><small>League {ord(p.r1pos + 1)}, Champions League {ord(p.r2pos + 1)}, World Cup {p.reach.toLowerCase()}</small></span><strong>{p.total}</strong></motion.li>; })}</ol>
+    <ol className="pts fin">{rank.map((m, i) => { const p = z.points.get(m.id)!; return <motion.li key={m.id} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 + i * 0.08 }}><span className="pn">{i + 1}</span><Shirt kit={m.kit} size={42} /><span><b>{m.name}</b><small>{leagueName(s.settings.league, s.settings.pool)} {ord(p.r1pos + 1)}, Champions League {p.r2reach.toLowerCase()}, World Cup {p.reach.toLowerCase()}</small></span><strong>{p.total}</strong></motion.li>; })}</ol>
     <h2>Awards</h2><div className="awards">{aw.map((a) => <div key={a.t} className="award"><Face p={get(a.pid, s.settings.pool)} /><div><small>{a.t}</small><b>{get(a.pid, s.settings.pool).n}</b><span>{a.v}</span><span className="who"><Shirt kit={a.m.kit} size={20} />{a.m.name}</span></div></div>)}</div>
+    <div className="row fin-l"><Btn tone="soft" onClick={() => nav.open({ k: 'history' })}>Every match</Btn><Btn tone="soft" onClick={() => nav.open({ k: 'tables' })}>Final tables</Btn><Btn tone="soft" onClick={() => nav.open({ k: 'history', tab: 'past' })}>Past games</Btn></div>
     {x.isHost ? <Btn big onClick={() => x.act({ t: 'again' })}>Play again<small>Same managers, new auction</small></Btn> : <p className="waiting"><span className="spin" />Waiting for the host to start another game</p>}</div>;
 }

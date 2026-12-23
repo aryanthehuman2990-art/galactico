@@ -24,7 +24,7 @@ class Session {
   now = () => Date.now() - (this.isHost ? 0 : this.offset);
   paths = () => this.bus?.paths();
 
-  saved(): GameState | null { const x = store.get(SAVE); return x && x.build === __BUILD__ && Date.now() - x.at < 6 * 3600e3 ? x.s : null; }
+  saved(): GameState | null { const x = store.get(SAVE); return x && x.build === __BUILD__ && Date.now() - x.at < 7 * 86400e3 ? x.s : null; }
   lastRoom(): { code: string; client: string; name: string } | null { const x = tab.get(ROOM) ?? store.get(ROOM); return x && Date.now() - x.at < 4 * 3600e3 ? x : null; }
   /** A reload of this tab (phones do this on their own) goes straight back into the game it was in. */
   reopen() { const x = tab.get(ROOM); if (x && !this.s && !this.joining && Date.now() - x.at < 4 * 3600e3) void this.join(x.code, x.name); }
@@ -41,6 +41,8 @@ class Session {
     this.open(code); this.loop(); this.emit();
   }
   leave() { if (this.s?.mode === 'online' || this.joining) { store.del(ROOM); tab.del(ROOM); tab.del(HOSTED); } if (this.s?.mode === 'local') store.del(SAVE); this.reset(); this.emit(); }
+  /** To the home screen, keeping the game: a local one is saved, an online seat is held for when you come back. */
+  home() { const s = this.s, me = this.me; if (s?.mode === 'local') this.saveLocal(); if (s?.mode === 'online') { tab.del(ROOM); store.set(ROOM, { code: s.code, client: this.client, name: me?.name ?? this.name, at: Date.now() }); } this.reset(); this.emit(); }
   private reset() { this.gen++; this.free?.(); this.free = null; this.bus?.close(); this.bus = null; this.stop?.(); this.stop = null; this.s = null; this.joining = false; this.error = ''; this.plans.clear(); this.offs = []; this.offset = 0; this.seen.clear(); this.link = 'connecting'; this.hostLost = false; this.emotes = []; this.lastHost = Date.now(); }
   private open(code: string) { store.set(ROOM, { code, client: this.client, name: this.name, at: Date.now() }); const g = this.gen, me = this.client; tab.set(ROOM, { code, client: me, name: this.name, at: Date.now() });
     try { void navigator.locks.request('galactico.' + me, () => new Promise<void>((r) => { if (g !== this.gen) r(); else this.free = r; })); } catch { /* no lock support */ }

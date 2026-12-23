@@ -3,7 +3,7 @@ import type { Player, PoolId } from '../core/types';
 import { Flag } from './bits';
 
 export const tier = (p: Player) => (p.icon ? 'icon' : p.o >= 88 ? 'elite' : p.o >= 84 ? 'gold' : p.o >= 80 ? 'blue' : p.o >= 76 ? 'mint' : 'base');
-export const LABELS = (p: Player) => (p.p === 'GK' ? ['Diving', 'Handling', 'Kicking', 'Reflexes', 'Speed', 'Position'] : ['Pace', 'Shooting', 'Passing', 'Dribbling', 'Defending', 'Physical']);
+export const LABELS = (p: Player) => (p.p === 'GK' ? ['Shot stops', 'Handling', 'Kicking', 'Reactions', 'Speed', 'Command'] : ['Speed', 'Finishing', 'Creating', 'Skill', 'Defending', 'Strength']);
 export function Face({ p, className = '' }: { p: Player; className?: string }) {
   const src = photo(p); const ini = p.n.split(/[\s-]+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
   return src ? <img className={`face ${className}`} src={src} alt={p.n} width={320} height={384} draggable={false} decoding="async" /> :

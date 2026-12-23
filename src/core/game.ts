@@ -12,9 +12,9 @@ export type Action =
   | { t: 'addLocal' } | { t: 'remove'; mid: string } | { t: 'settings'; s: Partial<Settings> } | { t: 'start' }
   | { t: 'bid'; mid: string; amount: number; lot: number } | { t: 'pass'; mid: string; lot: number } | { t: 'finishAuction' }
   | { t: 'formation'; mid: string; id: string } | { t: 'swap'; mid: string; a: number; b: number } | { t: 'ready'; mid: string; on: boolean } | { t: 'kickoff' }
-  | { t: 'next' } | { t: 'speed'; v: number } | { t: 'pauseMatch'; on: boolean } | { t: 'skip' } | { t: 'skipRound' } | { t: 'pauseAuction'; on: boolean } | { t: 'again' };
+  | { t: 'next' } | { t: 'speed'; v: number } | { t: 'pauseMatch'; on: boolean } | { t: 'skip' } | { t: 'skipRound' } | { t: 'jump'; md: number } | { t: 'pauseAuction'; on: boolean } | { t: 'again' };
 /** Actions only the host's device may send. Everyone else may only act for their own manager. */
-export const HOST_ONLY = new Set<Action['t']>(['addLocal', 'remove', 'settings', 'start', 'finishAuction', 'kickoff', 'next', 'speed', 'pauseMatch', 'skip', 'skipRound', 'pauseAuction', 'again']);
+export const HOST_ONLY = new Set<Action['t']>(['addLocal', 'remove', 'settings', 'start', 'finishAuction', 'kickoff', 'next', 'speed', 'pauseMatch', 'skip', 'skipRound', 'jump', 'pauseAuction', 'again']);
 
 export const uid = () => Math.random().toString(36).slice(2, 10);
 const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -22,7 +22,7 @@ export const roomCode = () => Array.from(crypto.getRandomValues(new Uint8Array(5
 export const cleanName = (n: string) => [...n.replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim()].slice(0, 14).join('');
 
 export function newGame(mode: 'local' | 'online', client: string, code: string): GameState {
-  return { v: 1, code, build: __BUILD__, mode, hostClient: client, epoch: 1, seed: crypto.getRandomValues(new Uint32Array(1))[0], phase: 'lobby', settings: { pool: 'pl', timer: 10, budget: 500, bots: 2, level: 'medium' }, managers: [], deck: [], deckPos: 0, lot: null, log: [], round: null, lineupDeadline: 0, pausedAt: 0 };
+  return { v: 1, code, build: __BUILD__, mode, hostClient: client, epoch: 1, seed: crypto.getRandomValues(new Uint32Array(1))[0], phase: 'lobby', settings: { pool: 'pl', timer: 10, budget: 500, bots: 2, level: 'medium', league: 'auto', season: 'short' }, managers: [], deck: [], deckPos: 0, lot: null, log: [], round: null, lineupDeadline: 0, pausedAt: 0 };
 }
 const freeKit = (s: GameState) => { for (let i = 0; i < KITS.length; i++) if (!s.managers.some((m) => m.kit === i)) return i; return 0; };
 const uniqueName = (s: GameState, n: string, self?: string) => { let base = cleanName(n) || 'Manager', x = base, i = 2; while (s.managers.some((m) => m.id !== self && m.name.toLowerCase() === x.toLowerCase())) x = `${[...base].slice(0, 12).join('')} ${i++}`; return x; };
@@ -72,6 +72,7 @@ export function apply(s: GameState, a: Action, now: number): boolean {
     case 'next': return next(s, now);
     case 'skip': if (s.round?.stage !== 'play') return false; s.round.stage = 'results'; return true;
     case 'skipRound': if (!s.round || s.round.stage === 'table') return false; s.round.md = stageOf(s).days.length - 1; s.round.stage = 'table'; return true;
+    case 'jump': if (!s.round || s.round.stage === 'play' || s.round.stage === 'table' || a.md <= s.round.md || !stageOf(s).days[a.md]) return false; enter(s, a.md, now); return true;
     case 'speed': if (s.round?.stage !== 'play' || ![1, 2, 4].includes(a.v)) return false; anchor(s.round.clock, now); s.round.clock.speed = a.v; return true;
     case 'pauseMatch': if (s.round?.stage !== 'play' || !!s.round.clock.paused === a.on) return false; anchor(s.round.clock, now); s.round.clock.paused = a.on; return true;
     case 'again': {
@@ -84,13 +85,24 @@ export function apply(s: GameState, a: Action, now: number): boolean {
 function begin(s: GameState, p: 'r1' | 'r2' | 'r3') { s.phase = p; s.round = { stage: 'intro', md: 0, clock: clock(0) }; }
 export const ourFixtures = (s: GameState, md: number) => { const st = stageOf(s); return st.days[md].filter((f) => st.teams.get(f.h)!.mid || st.teams.get(f.a)!.mid); };
 /** Matches worth watching on a matchday: ours, or the final if everyone is out. */
-export const watchable = (s: GameState, md: number) => { const f = ourFixtures(s, md); return f.length ? f : s.phase === 'r3' && md === 6 ? stageOf(s).days[6] : []; };
+export const watchable = (s: GameState, md: number) => { const f = ourFixtures(s, md); const st = stageOf(s); return f.length ? f : st.koFrom !== undefined && md === st.days.length - 1 ? st.days[md] : []; };
+/** The next matchday worth jumping to: two of your teams meeting, the last league day, or your next knockout tie. */
+export function nextBig(s: GameState): { md: number; why: string } | null {
+  const r = s.round; if (!r) return null; const st = stageOf(s), T = (k: string) => st.teams.get(k)!; const last = (st.koFrom ?? st.days.length) - 1; const from = r.stage === 'intro' ? 1 : r.md + 2;
+  if (r.stage !== 'intro' && r.md + 1 > last && r.md + 1 < st.days.length && ourFixtures(s, r.md + 1).length) return null; // never jump over your own knockout tie
+  for (let md = from; md < st.days.length; md++) {
+    const f = ourFixtures(s, md); const d = f.find((x) => T(x.h).mid && T(x.a).mid); if (d) return { md, why: `${T(d.h).name} v ${T(d.a).name}` };
+    if (md === last) return { md, why: st.id === 'r1' ? 'the final day' : st.id === 'r2' ? 'the last league night' : 'the last group games' };
+    if (md > last && (f.length || md === st.days.length - 1)) return { md, why: st.labels[md].toLowerCase() };
+  }
+  return null;
+}
+function enter(s: GameState, md: number, now: number) { const r = s.round!; const sp = r.clock.speed || 1; r.md = md; r.stage = watchable(s, md).length ? 'play' : 'results'; r.clock = clock(now + 900, sp); }
 function next(s: GameState, now: number): boolean {
   const r = s.round; if (!r) return false; const st = stageOf(s); const sp = r.clock.speed || 1;
-  const enter = (md: number) => { r.md = md; const w = watchable(s, md).length; r.stage = w ? 'play' : 'results'; r.clock = clock(now + 900, sp); };
-  if (r.stage === 'intro') { enter(0); return true; }
+  if (r.stage === 'intro') { enter(s, 0, now); return true; }
   if (r.stage === 'play') return false;
-  if (r.stage === 'results') { if (r.md + 1 < st.days.length) enter(r.md + 1); else r.stage = 'table'; return true; }
+  if (r.stage === 'results') { if (r.md + 1 < st.days.length) enter(s, r.md + 1, now); else r.stage = 'table'; return true; }
   if (s.phase === 'r1') begin(s, 'r2'); else if (s.phase === 'r2') begin(s, 'r3'); else { s.phase = 'done'; s.round = null; }
   if (s.round) s.round.clock.speed = sp; return true;
 }

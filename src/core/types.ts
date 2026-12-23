@@ -1,5 +1,7 @@
 export type Pos = 'GK' | 'CB' | 'LB' | 'RB' | 'LWB' | 'RWB' | 'CDM' | 'CM' | 'CAM' | 'LM' | 'RM' | 'LW' | 'RW' | 'ST' | 'CF';
 export type PoolId = 'pl' | 'll' | 'all' | 'form' | 'icons';
+/** The league your teams play Round 1 in. auto follows the player pool. */
+export type LeagueId = 'auto' | 'pl' | 'll' | 'sa' | 'bl' | 'l1' | 'form' | 'icons';
 export type Level = 'easy' | 'medium' | 'hard';
 export interface Player {
   id: number; n: string; full: string; o: number; p: Pos; a: Pos[]; c: string; nat: string;
@@ -18,7 +20,7 @@ export interface Manager {
   budget: number; squad: SquadEntry[];
   formation?: string; lineup?: number[]; ready?: boolean;
 }
-export interface Settings { pool: PoolId; timer: number; budget: number; bots: number; level: Level }
+export interface Settings { pool: PoolId; timer: number; budget: number; bots: number; level: Level; league: LeagueId; season: 'short' | 'full' }
 export interface Lot {
   n: number; pid: number; open: number; price: number; leader: string | null; passed: string[];
   deadline: number; status: 'intro' | 'live' | 'sold' | 'unsold'; until: number; bids: number;

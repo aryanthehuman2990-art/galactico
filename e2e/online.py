@@ -24,7 +24,7 @@ with sync_playwright() as pw:
     H.goto(U);H.click('text=Play online');H.fill('input[autocomplete=nickname]','Hosty');H.click('text=Create a new room');H.wait_for_selector('.roomcode strong');code=''.join(H.locator('.roomcode span').all_inner_texts());log('room',code,H.locator('.net').get_attribute('class'))
     for i in range(ng):
         p=b.new_context(**PHONE).new_page();p.set_default_timeout(25000);watch(p,errs,f'g{i} ');p.goto(f'{U}&room={code}');p.fill('input[autocomplete=nickname]',f'Guest {i+1}');t=time.time();p.click('text=Join room');p.wait_for_selector('.lobby');log(f'guest {i+1} in after {time.time()-t:.1f}s');P.append(p)
-    p=P[1];H.click('.pool.p-'+pool)
+    p=P[1];H.click('.pool.p-'+pool);H.click('.lg.l-sa');until(lambda:G(p,'s.settings.league')=='sa',8,'league')
     while G(H,'s.settings.bots')!=bots:H.click('[aria-label="%s bots"]'%('More' if G(H,'s.settings.bots')<bots else 'Fewer'))
     same(P,'lobby');H.screenshot(path=SH+'on-1.png');p.screenshot(path=SH+'on-2.png',full_page=True)
     assert p.locator('.start').count()==0;H.click('.start')
@@ -57,14 +57,18 @@ with sync_playwright() as pw:
         t=time.time();H.context.close();until(lambda:G(p,'kb.isHost') or G(P[2],'kb.isHost'),40,'takeover');log(f'takeover after {time.time()-t:.1f}s');P=P[1:];same(P,'after takeover');N=p if G(p,'kb.isHost') else P[1]
     else:
         t=time.time();H.goto('about:blank');until(lambda:G(p,'kb.isHost'),40,'takeover');log(f'takeover after {time.time()-t:.1f}s');H.goto(url+'?debug');H.wait_for_selector('.match,.results',timeout=20000);until(lambda:not G(H,'kb.isHost') and G(H,'!!kb.me'),20,'old host is guest');log('old host back as guest');N=p
+    Q=next(q for q in P if q is not N);NV=lambda q,t:q.click(f'.nav button:has-text("{t}")')
+    NV(Q,'Teams');Q.wait_for_selector('.roster');NV(Q,'Tables');Q.wait_for_selector('.page');assert not G(Q,'s.round.clock.paused'),'guest paused the room';Q.screenshot(path=SH+'on-8.png');Q.click('.golive');Q.wait_for_selector('.match,.results');log('guest looked around')
+    t=time.time();who=G(Q,'kb.me.id');NV(Q,'Home');Q.click('text=Go to the home screen');Q.wait_for_selector('.home');Q.click('text=Rejoin room');Q.wait_for_selector('.match,.results');until(lambda:G(Q,'kb.me&&kb.me.id')==who,10,'seat');log(f'guest went home and came back in {time.time()-t:.1f}s')
     n=0
     while G(N,'s.phase')!='done':
         k=G(N,'s.phase+s.round.stage+s.round.md')
         if G(N,'s.round.stage')=='play':N.click('text=Skip to results')
-        else:N.locator('.intro .btn.big,.foot .btn.big').first.click()
+        else:
+            j=N.locator('.skips .link:has-text("Jump to")');(j if j.count() and n%3==0 else N.locator('.intro .btn.big,.foot .btn.big')).first.click()
         until(lambda:G(N,"s.phase=='done'||s.phase+s.round.stage+s.round.md")!=k,8,'step '+k);n+=1
-        if n in(5,30):same(P,k)
-        assert n<90
+        if n in(5,22,40):same(P,k)
+        assert n<110
     [q.wait_for_selector('.finale') for q in P];same(P,'finale');log('steps',n);w={q.inner_text('.fin-top h1') for q in P};pts={q.inner_text('.pts.fin') for q in P};log(w,len(pts));p.screenshot(path=SH+'on-7.png',full_page=True)
     N.click('text=Play again');[q.wait_for_selector('.lobby') for q in P];same(P,'rematch lobby');b.close()
 print('ERRORS',errs)

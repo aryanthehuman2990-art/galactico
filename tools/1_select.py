@@ -11,12 +11,35 @@ P=[];seen=set()
 for r in raw:
     if r['player_id'] in seen: continue
     seen.add(r['player_id'])
-    gk=r['position']=='GK'
-    st=[int(r[k] or 0) for k in (['goalkeeping_diving','goalkeeping_handling','goalkeeping_kicking','goalkeeping_reflexes','movement_sprint_speed','goalkeeping_positioning'] if gk else ['pace','shooting','passing','dribbling','defending','physicality'])]
     full=(r['first_name']+' '+r['last_name']).strip()
-    P.append(dict(id=int(r['player_id']),n=r['common_name'] or full,full=full,o=int(r['overall_rating']),p=r['position'],a=r['alternate_positions'].split(),c=CLUB.get(r['club'],r['club']),lg=r['league'],nat=NAT.get(r['nationality'],r['nationality']),dob=r['birthdate'][:10],s=st,h=int(r['attacking_heading_accuracy'] or 50),fk=int(r['mentality_penalties'] or 50),g={'PL':0}))
+    # only who he is comes from this file: name, club, country, birthday. Every number comes from 0_ratings.py
+    P.append(dict(id=int(r['player_id']),n=r['common_name'] or full,full=full,c=CLUB.get(r['club'],r['club']),lg=r['league'],nat=NAT.get(r['nationality'],r['nationality']),dob=r['birthdate'][:10],gk0=r['position']=='GK',pos0=r['position'],cm0=int(r['height_cm'] or 181)))
+R=json.load(open(D+'rated.json',encoding='utf8'));bd=collections.defaultdict(list);bn=collections.defaultdict(list)
+for q in R:bd[q['dob']].append(q);bn[norm(q['n'])].append(q)
+def same(a,b):
+    x,y=norm(a).split(),norm(b).split();k=set(x)&set(y)
+    return bool(k) and (len(k)>1 or len(x)==1 or len(y)==1 or x[-1] in k or y[-1] in k)
+def rated(p):
+    tk=set((norm(p['full'])+' '+norm(p['n'])).split());c=[(len(tk&set(norm(q['n']).split())),q['mins'],q) for q in bd[p['dob']] if (same(p['full'],q['n']) or same(p['n'],q['n'])) and (q['p']=='GK')==p['gk0']]
+    if c:return max(c,key=lambda x:x[:2])[2]
+    y=int(p['dob'][:4]);c=[q for k in {norm(p['n']),norm(p['full'])} for q in bn[k] if q['dob'][:4].isdigit() and abs(int(q['dob'][:4])-y)<=1 and (q['p']=='GK')==p['gk0']]
+    return c[0] if len(c)==1 else None
+used={};lost=[]
+for p in P:
+    q=rated(p)
+    if not q or q['t'] in used:lost.append(p);continue
+    used[q['t']]=p;p.update({k:q[k] for k in('o','p','a','s','h','fk')})
+# newly promoted sides: men with no top-flight record yet all start from one modest rating for their position
+OFF=dict(CB=[-6,-34,-12,-12,2,2],LB=[3,-20,-5,-3,-3,-6],RB=[3,-20,-5,-3,-3,-6],CDM=[-7,-14,-1,-3,-1,1],CM=[-4,-8,1,0,-9,-3],CAM=[0,-3,1,2,-26,-12],LM=[5,-7,-2,1,-20,-10],RM=[5,-7,-2,1,-20,-10],LW=[7,-4,-5,2,-34,-13],RW=[7,-4,-5,2,-34,-13],ST=[3,1,-11,-3,-38,0])
+TOP5={'Premier League','LALIGA EA SPORTS','Serie A Enilive','Bundesliga',"Ligue 1 McDonald's"};est=0
+for p in lost:
+    if p['lg'] in TOP5 and p['dob']<'2006':
+        q=p['pos0'];q={'LWB':'LB','RWB':'RB','CF':'ST'}.get(q,q);b=70;est+=1
+        p.update(o=b,p=q,a=[],s=[70,69,63,71,42,70] if q=='GK' else [b+v for v in OFF[q]],h=14 if q=='GK' else max(35,min(85,round(b-12+(8 if q in('CB','ST') else -6)+.8*(p['cm0']-181)))),fk=20 if q=='GK' else round(.72*(b+OFF[q][1])+.2*(b+OFF[q][2])+5))
+print('starting rating given to',est);print('rated',len(used),'not in the match records',len(lost),collections.Counter(p['lg'] for p in lost).most_common(12))
+P=[p for p in P if 'o' in p]
 P.sort(key=lambda p:-p['o'])
-for p in P:p.pop('g')
+for p in P:[p.pop(k) for k in('gk0','pos0','cm0')]
 # ---- form (0-10) from this season's published stats
 def pct(vals):
     s=sorted(vals);n=len(s)
@@ -78,7 +101,7 @@ def pick(src,q,key):
     out=[]
     for g,n in q.items(): out+=sorted([p for p in src if G(p)==g],key=key,reverse=True)[:n]
     return out
-o=lambda p:(p['o'],p.get('f',0))
+o=lambda p:(p['o'],p.get('f',0),p['id'])
 TOP={'Premier League','LALIGA EA SPORTS','Serie A Enilive','Bundesliga',"Ligue 1 McDonald's",'Liga Portugal','Eredivisie','Trendyol Süper Lig'}
 pools=dict(
  pl=pick([p for p in P if p['lg']=='Premier League'],dict(G=26,D=105,M=95,F=64),o),
@@ -98,6 +121,8 @@ for i,l in enumerate(x for x in open(os.path.dirname(__file__)+'/icons.txt',enco
 print('icons',len(icons),collections.Counter(map(G,icons)))
 json.dump(dict(players=list(use.values()),icons=icons),open(D+'selected.json','w',encoding='utf8'),ensure_ascii=False)
 json.dump(P,open(D+'allmen.json','w',encoding='utf8'),ensure_ascii=False)
+old={x['id'] for x in json.load(open(os.path.join(os.path.dirname(__file__),'..','public','data','game.json'),encoding='utf8'))['players']}
+new=[p for p in use.values() if p['id'] not in old];print('new faces',len(new),[(p['n'],p['o'],p['c']) for p in sorted(new,key=lambda p:-p['o'])[:40]])
 print('union',len(use),'no form in PL pool',sum('f' not in p for p in pools['pl']))
 W=['Paris Saint-Germain','Bayern Munich','Real Madrid','Liverpool','Inter Milan','Manchester City','Arsenal','Barcelona','Atlético Madrid','Borussia Dortmund','Roma','Sporting CP','Aston Villa','Porto','Manchester United','Club Brugge','Real Betis','PSV Eindhoven','Feyenoord','Lille','Bodø/Glimt','Napoli','RB Leipzig','Villarreal','Fenerbahçe','Shakhtar Donetsk','Galatasaray','Slavia Prague','Slovan Bratislava','VfB Stuttgart','AEK Athens','LASK','Como','Lens','Viking','Sabah']
 C=collections.Counter(p['c'] for p in P)

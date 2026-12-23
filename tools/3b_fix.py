@@ -2,7 +2,7 @@
 import sys;sys.argv=['x','none']
 src=open(__file__.replace('3b_fix','3_photos'),encoding='utf8').read().split("mode=sys.argv[1]")[0];exec(src)
 FORCE={258498:'Bart Verbruggen.png',270409:'Manchester City 2025 06 26 Juventus (cropped).jpg',258885:'Luiz Júnior 2023.png'}
-SKIP=[278339,193314,223952,232498,260546,206590,210676,268804,240277,243154,204936,74462,240289,272449]
+SKIP=[70966,277432,256958,235840,278339,193314,223952,232498,260546,206590,210676,268804,240277,243154,204936,74462,240289,272449]
 for i,f in FORCE.items():
     C[str(i)]=[c for c in C[str(i)] if c[1]==f][:1];_,r=job(BY[i]);print(BY[i]['n'],r and r['file']);done[str(i)]=r or done[str(i)]
 W[900013]={'q':'Q483629','cat':None};q=json.loads(urllib.request.urlopen(urllib.request.Request('https://www.wikidata.org/w/api.php?'+urllib.parse.urlencode(dict(action='wbsearchentities',search='Júlio César Soares Espíndola',language='en',format='json')),headers=UA),timeout=30).read())
