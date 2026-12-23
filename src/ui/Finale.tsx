@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { marketValue } from '../core/bots';
 import { get } from '../core/data';
 import { scorers, season } from '../core/season';
@@ -8,10 +8,10 @@ import { useSession } from '../net/session';
 import { Btn, Confetti, Shirt, eur } from './bits';
 import { Face } from './Card';
 import { ord } from './Rounds';
-import { sfx } from './sound';
+
 
 export function Finale({ s }: { s: GameState }) {
-  const x = useSession(); const z = season(s); useEffect(() => { sfx.fanfare(); }, []);
+  const x = useSession(); const z = season(s);
   const rank = [...s.managers].sort((a, b) => (a.id === z.champion ? -1 : b.id === z.champion ? 1 : z.points.get(b.id)!.total - z.points.get(a.id)!.total)); const w = rank[0];
   const aw = useMemo(() => {
     const all = new Map<string, { pid: number; key: string; g: number; a: number; r: number; n: number }>(); for (const st of [z.r1, z.r2, z.r3]) for (const q of scorers(st, 99, (k) => !!st.teams.get(k)!.mid)) { const k = `${q.key}.${q.pid}`; const e = all.get(k) ?? { pid: q.pid, key: q.key, g: 0, a: 0, r: 0, n: 0 }; e.g += q.g; e.a += q.a; e.r += q.r; e.n += q.n; all.set(k, e); }

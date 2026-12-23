@@ -22,6 +22,8 @@ export interface Settings { pool: PoolId; timer: number; budget: number; bots: n
 export interface Lot {
   n: number; pid: number; open: number; price: number; leader: string | null; passed: string[];
   deadline: number; status: 'intro' | 'live' | 'sold' | 'unsold'; until: number; bids: number;
+  /** latest bids on this lot, newest last: [manager, amount] */
+  h?: [string, number][];
 }
 export type Phase = 'lobby' | 'auction' | 'lineup' | 'r1' | 'r2' | 'r3' | 'done';
 /** Playback clock shared by every device: match time = at + (now - from) * speed */

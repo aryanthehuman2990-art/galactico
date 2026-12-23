@@ -16,6 +16,14 @@ npm test         # engine balance and rules
 npm run build    # static site in dist/
 ```
 
+## Host it
+
+Pushing to `main` publishes to GitHub Pages. For Render, `render.yaml` describes the free static site:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/aryanthehuman2990-art/galactico)
+
+## Tests
+
 `e2e/` holds the Playwright runs: `full.py` plays a whole night on one device, `online.py` plays a real room between separate browsers. Set `BASE` to test a deployed copy.
 
 ## Where the data comes from
@@ -24,6 +32,7 @@ npm run build    # static site in dist/
 - Form comes from 2026-27 statistics: [pl-catalogue](https://github.com/oladeeayo/pl-catalogue), [XLALIGA](https://github.com/RShiri/XLALIGA) and ESPN's public statistics.
 - Icon ratings are our own, in `tools/icons.txt`.
 - Photos are from Wikimedia Commons, cropped. Author and licence for each one are in `public/data/credits.json` and in the game under "Data and photo credits". They keep their own licences.
+- Sounds are cut from Wikimedia Commons recordings by `tools/4b_sounds.py`: crowd by Kj1595 (CC BY-SA 4.0, edit under the same licence), applause by Sandermotions, whistle by SpliceSound, wood knocks by stephan and Asud12 (public domain or CC0).
 - Flags are from flagcdn.com.
 
 Unofficial fan project, not affiliated with any club, league, player or publisher.

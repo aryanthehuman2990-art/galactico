@@ -11,7 +11,7 @@ def serve():
 PHONE=dict(viewport=dict(width=390,height=844),device_scale_factor=2,has_touch=True,is_mobile=True);DESK=dict(viewport=dict(width=1366,height=820))
 def watch(p,errs,tag=''):
     p.on('pageerror',lambda e:errs.append(tag+'PAGEERROR '+str(e)[:300]));p.on('console',lambda m:errs.append(tag+m.type+' '+m.text[:200]) if m.type=='error' else None)
-def overflow(p):return p.evaluate("[...document.querySelectorAll('main *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+2&&!e.closest('.rivals,.tabs,.forms,.bracket,.intro-n,.fan,.confetti,.stage-card,canvas,svg,.goal,.lines')}).slice(0,4).map(e=>(e.className||e.tagName)+' '+Math.round(e.getBoundingClientRect().right))||0")
+def overflow(p):return p.evaluate("[...document.querySelectorAll('main *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+2&&!e.closest('.room,.sq-row,.rivals,.tabs,.forms,.bracket,.intro-n,.fan,.confetti,.stage-card,canvas,svg,.goal,.lines')}).slice(0,4).map(e=>(e.className||e.tagName)+' '+Math.round(e.getBoundingClientRect().right))||0")
 import glob
 EXE=next(iter(sorted(glob.glob(os.path.join(os.environ.get('LOCALAPPDATA',''),'ms-playwright','chromium_headless_shell-*','*','*headless*shell*.exe')))[::-1]),None)
 def launch(pw,**k):

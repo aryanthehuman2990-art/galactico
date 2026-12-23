@@ -11,7 +11,7 @@ import { useSession } from '../net/session';
 import { Btn, Confetti, Flag, Shirt, useFrame } from './bits';
 import { Face } from './Card';
 import { eventAt, PitchView } from './pitch';
-import { buzz, sfx } from './sound';
+import { buzz, played, sfx } from './sound';
 
 const NAMES = { r1: 'The League', r2: 'Champions League night', r3: 'The World Cup' };
 const next1 = (s: GameState) => { const st = stageOf(s), r = s.round!; return r.md + 1 < st.days.length ? st.labels[r.md + 1] : null; };
@@ -21,7 +21,7 @@ export function Badge({ t, size = 30 }: { t: TeamSheet; size?: number }) { retur
 
 function Intro({ s }: { s: GameState }) {
   const st = stageOf(s); const ours = [...st.teams.values()].filter((t) => t.mid); const n = s.phase === 'r1' ? 1 : s.phase === 'r2' ? 2 : 3;
-  useEffect(() => { sfx.whistle(); }, []);
+
   const txt = { r1: ours.length <= 3 ? 'You all play each other, home and away. Bragging rights start here.' : 'You all play each other once. Bragging rights start here.', r2: `Your teams join 36 clubs in the league phase. Eight matches each, one big table.`, r3: 'Thirty-two teams, eight groups. The top two go through, then it’s knockouts all the way to the final.' }[s.phase as 'r1'];
   const top = [...st.teams.values()].filter((t) => !t.mid).sort((a, b) => b.ovr - a.ovr).slice(0, 8);
   return <div className={`intro i-${s.phase}`}><motion.span className="intro-n" initial={{ x: -80, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 130, damping: 16 }}>{n}</motion.span><h1>{NAMES[s.phase as 'r1']}</h1><p className="lead">{txt}</p>
@@ -34,9 +34,9 @@ function Play({ s }: { s: GameState }) {
   const [, bump] = useState(0); const t = useRef(0); const sig = useRef('');
   useFrame(() => { t.current = Math.max(0, matchTime(r.clock, x.now())); const q = fx.map((g) => st.results.get(g.id)!).map((m) => goalsBy(m, t.current).join()).join('|'); if (q !== sig.current) { sig.current = q; bump((n) => n + 1); } });
   return <div className="play"><div className="play-m">
-    {fx.length > 1 && <div className="tabs" role="tablist" aria-label="Matches">{fx.map((g, k) => { const m = st.results.get(g.id)!, a = st.teams.get(g.h)!, b = st.teams.get(g.a)!; const sc = goalsBy(m, t.current); return <button type="button" role="tab" aria-selected={k === i} key={g.id} className={k === i ? 'on' : ''} onClick={() => { sfx.tap(); setI(k); }}><Shirt kit={a.kit} size={22} /><span>{tag(a)}</span><b>{sc[0]}-{sc[1]}</b><span>{tag(b)}</span><Shirt kit={b.kit} size={22} /></button>; })}</div>}
+    {fx.length > 1 && <div className="tabs" role="tablist" aria-label="Matches">{fx.map((g, k) => { const m = st.results.get(g.id)!, a = st.teams.get(g.h)!, b = st.teams.get(g.a)!; const sc = goalsBy(m, t.current); return <button type="button" role="tab" aria-selected={k === i} key={g.id} className={k === i ? 'on' : ''} onClick={() => { setI(k); }}><Shirt kit={a.kit} size={22} /><span>{tag(a)}</span><b>{sc[0]}-{sc[1]}</b><span>{tag(b)}</span><Shirt kit={b.kit} size={22} /></button>; })}</div>}
     <Match key={f.id} s={s} f={f} st={st} label={st.labels[r.md]} /></div>
-    <div className="ctl">{x.isHost ? <><div className="seg" role="radiogroup" aria-label="Playback speed">{[1, 2, 4].map((v) => <button type="button" role="radio" aria-checked={r.clock.speed === v} className={r.clock.speed === v ? 'on' : ''} key={v} onClick={() => { sfx.tap(); x.act({ t: 'speed', v }); }}>{v}x</button>)}</div><Btn tone="line" onClick={() => x.act({ t: 'pauseMatch', on: !r.clock.paused })}>{r.clock.paused ? 'Play' : 'Pause'}</Btn><Btn tone="line" onClick={() => x.act({ t: 'skip' })}>Skip to results</Btn></> : <p className="mutedp">The host controls playback.</p>}</div></div>;
+    <div className="ctl">{x.isHost ? <><div className="seg" role="radiogroup" aria-label="Playback speed">{[1, 2, 4].map((v) => <button type="button" role="radio" aria-checked={r.clock.speed === v} className={r.clock.speed === v ? 'on' : ''} key={v} onClick={() => { x.act({ t: 'speed', v }); }}>{v}x</button>)}</div><Btn tone="line" onClick={() => x.act({ t: 'pauseMatch', on: !r.clock.paused })}>{r.clock.paused ? 'Play' : 'Pause'}</Btn><Btn tone="line" onClick={() => x.act({ t: 'skip' })}>Skip to results</Btn></> : <p className="mutedp">The host controls playback.</p>}</div></div>;
 }
 const tag = (t: TeamSheet) => (t.mid ? (t.name.length > 9 ? t.name.slice(0, 8) + '…' : t.name) : t.short);
 const goalsBy = (m: MatchResult, t: number): [number, number] => { const g: [number, number] = [0, 0]; for (const e of m.events) { if (e.t + e.d > t) break; if (e.r === 'goal' && e.k !== 'spot') g[e.side]++; } return g; };
@@ -53,10 +53,10 @@ const say = (T: [TeamSheet, TeamSheet], m: MatchResult, t: number) => {
 };
 function Match({ s, f, st, label }: { s: GameState; f: Fixture; st: Stage; label: string }) {
   const x = useSession(); const m = st.results.get(f.id)!, T = useMemo(() => [st.teams.get(f.h)!, st.teams.get(f.a)!] as [TeamSheet, TeamSheet], [f.id]); const cv = useRef<HTMLCanvasElement>(null), pv = useRef<PitchView | null>(null), clk = useRef<HTMLElement>(null); const [ix, setIx] = useState(-1); const tr = useRef(0), key = useRef('');
-  useEffect(() => { pv.current = new PitchView(cv.current!, m, T, (e) => { if (e.k === 'pass' || e.k === 'long') sfx.kick(); if (e.k === 'whistle') sfx.whistle(e.note === 'FT' || e.note === 'AET'); }); }, [f.id]);
+  useEffect(() => { pv.current = new PitchView(cv.current!, m, T, (e) => { if (e.k === 'whistle') sfx.whistle(e.note === 'FT' || e.note === 'AET'); }); }, [f.id]);
   const c = s.round!.clock; const cRef = useRef(c); cRef.current = c;
   useFrame(() => { const t = Math.min(m.dur - 0.01, Math.max(0, matchTime(cRef.current, x.now()))); tr.current = t; if (!pv.current) return; const fr = pv.current.draw(t); const done = fr.gap || t > fr.ev!.t + fr.ev!.d * 0.9; const k = `${fr.idx}${done}`; const min = `${fr.ev!.min}′`; if (clk.current && clk.current.textContent !== min) clk.current.textContent = min;
-    if (k !== key.current) { const was = key.current; key.current = k; setIx(fr.idx * 2 + (done ? 1 : 0)); if (was && done) { if (fr.ev!.r === 'goal') { if (fr.ev!.k === 'spot') sfx.bid(6); else { sfx.goal(); buzz([60, 40, 120]); } } else if (fr.ev!.r === 'save' || fr.ev!.r === 'wide') sfx.ooh(); } } });
+    if (k !== key.current) { const was = key.current; key.current = k; setIx(fr.idx * 2 + (done ? 1 : 0)); if (was && done) { if (fr.ev!.r === 'goal') { if (fr.ev!.k !== 'spot') { sfx.goal(); buzz([60, 40, 120]); } } } } });
   const t = tr.current; const sc = goalsBy(m, t); const lines = useMemo(() => say(T, m, t), [ix]); const cur = m.events[eventAt(m, t)]; const over = t >= cur.t + cur.d; const goal = cur.r === 'goal' && cur.k !== 'spot' && over; const scorer = goal ? T[cur.side].men[cur.i] : null;
   const pens = m.events.filter((e) => e.k === 'spot' && e.t + e.d <= t); const inPens = pens.length > 0 || cur.note === 'PENS'; const pool = s.settings.pool;
   const sh = [0, 1].map((sd) => m.events.filter((e) => e.xg !== undefined && e.side === sd && e.t + e.d <= t)); const hold = [0, 0]; for (const e of m.events) { if (e.t > t) break; if (e.k !== 'whistle') hold[e.side] += e.d; } const ps = Math.round((100 * hold[0]) / Math.max(0.01, hold[0] + hold[1]));
@@ -90,7 +90,7 @@ function Results({ s }: { s: GameState }) {
   const myGroup = s.phase === 'r3' ? st.groups!.map((g, i) => ({ g, i })).filter((q) => q.g.some((k) => st.teams.get(k)!.mid)) : [];
   const upcoming = n ? watchable(s, r.md + 1).length : 0; const sorted = [...ours].sort((a, b) => Number(b.h === me || b.a === me) - Number(a.h === me || a.a === me));
   const final = ko && r.md === 6; const champ = final ? st.teams.get(outcome(st.results.get(day[0].id)!) === 0 ? day[0].h : day[0].a)! : null;
-  useEffect(() => { if (champ) sfx.fanfare(); }, []);
+  
   return <div className="results">{champ && <div className="champ"><Confetti /><Shirt kit={champ.kit} size={110} /><h1>{champ.name} win the World Cup</h1></div>}<h1 className={champ ? 'hid' : ''}>{st.labels[r.md]}</h1>
     <div className="res-g"><section>{!ours.length && <p className="note">None of your teams are still in it. Here’s how the rest played out.</p>}{sorted.map((f) => <Score key={f.id} st={st} f={f} pool={pool} open />)}
       {rest.length > 0 && (ours.length ? <button type="button" className="link" onClick={() => setAll(!all)}>{all ? 'Hide other results' : `Show ${rest.length} other result${rest.length === 1 ? '' : 's'}`}</button> : null)}{(all || !ours.length) && <div className="rest">{rest.map((f) => <Score key={f.id} st={st} f={f} pool={pool} />)}</div>}</section>
@@ -107,4 +107,4 @@ function Wrap({ s }: { s: GameState }) {
     <div className="foot"><Go label={id === 'r1' ? 'On to the Champions League' : id === 'r2' ? 'On to the World Cup' : 'Crown the champion'} /></div></div>;
 }
 export const ord = (n: number) => `${n}${n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`;
-if (location.search.includes('debug')) (window as any).kbs = { stageOf, watchable };
+if (location.search.includes('debug')) (window as any).kbs = { played, stageOf, watchable };

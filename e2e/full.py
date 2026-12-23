@@ -17,11 +17,11 @@ with sync_playwright() as pw:
     p.evaluate('K=14');shot=0
     while G('s.phase')=='auction':
         assert time.time()-T0<200,'auction too slow'
-        bid='.bidb:not([disabled])' if seats==1 else '.pad-bid:not([disabled])';q=p.locator(bid);k=q.count()
+        bid='.bidb:not([disabled])' if seats==1 else '.bidb:not([disabled])';q=p.locator(bid);k=q.count()
         try:
             if k and random.random()<.55:q.nth(random.randrange(k)).click(timeout=300)
             else:
-                z=p.locator('.passb:not([disabled]),.pad-pass:not([disabled])');z.nth(random.randrange(z.count())).click(timeout=300) if z.count() else time.sleep(.05)
+                z=p.locator('.passb:not([disabled])');z.nth(random.randrange(z.count())).click(timeout=300) if z.count() else time.sleep(.05)
         except Exception:pass
         L=G('s.log.length')
         if L in(9,28) and L!=shot:shot=L;p.evaluate('K=1');S(f'auction {L}');p.evaluate('K=14')
@@ -52,5 +52,5 @@ with sync_playwright() as pw:
         while G("s.round?s.phase+s.round.stage+s.round.md:'done'")==key:
             assert time.time()<e,key;time.sleep(.04)
         time.sleep(.16)
-    p.wait_for_selector('.finale');time.sleep(1.6);S('finale',True);p.click('text=Play again');p.wait_for_selector('.lobby');b.close()
+    p.wait_for_selector('.finale');time.sleep(1.6);print('sounds',p.evaluate('kbs.played.reduce((a,k)=>(a[k]=(a[k]||0)+1,a),{})'));S('finale',True);p.click('text=Play again');p.wait_for_selector('.lobby');b.close()
 print('ERRORS',errs)

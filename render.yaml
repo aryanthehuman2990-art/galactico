@@ -1,0 +1,23 @@
+# Free static site on Render: https://render.com/deploy?repo=https://github.com/aryanthehuman2990-art/galactico
+services:
+  - type: web
+    name: galactico
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+    headers:
+      - path: /photos/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /flags/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /snd/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable

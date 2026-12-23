@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { flagOf } from '../core/data';
 import { kitOf, type Kit } from '../core/kits';
-import { sfx, unlock } from './sound';
+
 
 export const eur = (n: number) => `€${n}M`;
 const BODY = 'M22 6 L6 15 L12 30 L19 27 V58 H45 V27 L52 30 L58 15 L42 6 C39 12 36 14 32 14 C28 14 25 12 22 6 Z';
@@ -27,9 +27,9 @@ export function Shirt({ kit, size = 40, num, dim }: { kit: number; size?: number
 export function Flag({ nat, w = 22 }: { nat: string; w?: number }) { const src = flagOf(nat); return src ? <img className="flag" src={src} width={w} height={Math.round(w * 0.68)} alt={nat} title={nat} loading="lazy" /> : null; }
 
 type B = ButtonHTMLAttributes<HTMLButtonElement> & { tone?: 'sun' | 'pink' | 'mint' | 'line' | 'soft'; big?: boolean };
-export function Btn({ tone = 'sun', big, className = '', onClick, ...p }: B) { return <button type="button" {...p} className={`btn ${tone}${big ? ' big' : ''} ${className}`} onClick={(e) => { unlock(); sfx.tap(); onClick?.(e); }} />; }
+export function Btn({ tone = 'sun', big, className = '', onClick, ...p }: B) { return <button type="button" {...p} className={`btn ${tone}${big ? ' big' : ''} ${className}`} onClick={(e) => { onClick?.(e); }} />; }
 export function Seg<T extends string | number>({ label, value, options, onChange, disabled }: { label: string; value: T; options: { v: T; l: string }[]; onChange: (v: T) => void; disabled?: boolean }) {
-  return <div className="seg" role="radiogroup" aria-label={label}>{options.map((o) => <button type="button" key={String(o.v)} role="radio" aria-checked={o.v === value} disabled={disabled} className={o.v === value ? 'on' : ''} onClick={() => { unlock(); sfx.tap(); onChange(o.v); }}>{o.l}</button>)}</div>;
+  return <div className="seg" role="radiogroup" aria-label={label}>{options.map((o) => <button type="button" key={String(o.v)} role="radio" aria-checked={o.v === value} disabled={disabled} className={o.v === value ? 'on' : ''} onClick={() => { onChange(o.v); }}>{o.l}</button>)}</div>;
 }
 /** Runs on every animation frame while mounted. */
 export function useFrame(f: () => void) { const r = useRef(f); r.current = f; useEffect(() => { let id = 0; const g = () => { r.current(); id = requestAnimationFrame(g); }; id = requestAnimationFrame(g); return () => cancelAnimationFrame(id); }, []); }

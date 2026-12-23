@@ -3,7 +3,7 @@ import { get, group, pool } from './data';
 import { suggest, assign, formation } from './formations';
 import { SQUAD, type GameState, type Lot, type Manager, type Player, type PoolId } from './types';
 
-export const STEPS = [1, 5, 10, 25];
+export const STEPS = [1, 5, 10];
 export const INTRO_MS = 1700, SOLD_MS = 2600, UNSOLD_MS = 1300, GRACE_MS = 1100;
 const full = (m: Manager) => m.squad.length >= SQUAD;
 /** €1M stays reserved for every other empty shirt, so nobody can strand themselves. */
@@ -53,7 +53,7 @@ export function bid(s: GameState, mid: string, amount: number, lotN: number, now
   if (!l || !m || l.n !== lotN || l.status !== 'live' || now > l.deadline + 350) return false;
   if (l.leader === mid || full(m) || l.passed.includes(mid)) return false;
   amount = Math.floor(amount); if (!(amount >= nextMin(l)) || amount > maxBid(m)) return false;
-  l.price = amount; l.leader = mid; l.bids++; l.deadline = now + s.settings.timer * 1000; settleEarly(s, now); return true;
+  l.price = amount; l.leader = mid; l.bids++; l.h = [...(l.h ?? []), [mid, amount] as [string, number]].slice(-5); l.deadline = now + s.settings.timer * 1000; settleEarly(s, now); return true;
 }
 export function pass(s: GameState, mid: string, lotN: number, now: number): boolean {
   const l = s.lot; if (!l || l.n !== lotN || l.status !== 'live' || l.leader === mid || l.passed.includes(mid)) return false;

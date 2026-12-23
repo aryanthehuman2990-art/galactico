@@ -3,7 +3,7 @@ which=sys.argv[1];errs=[]
 with sync_playwright() as pw:
     b=launch(pw);c=b.new_context(**(PHONE if which=='phone' else DESK));p=c.new_page();p.set_default_timeout(9000);watch(p,errs);u=serve();p.goto(u);p.wait_for_selector('.home h1');time.sleep(1.2);S=lambda n:(p.screenshot(path=f'{SH}{which}-{n}.png'),print(n,overflow(p)))
     S('1home');p.click('text=Play on this device');time.sleep(.6);S('2lobby')
-    p.click('text=Start the auction');time.sleep(3.2);S('3auction');p.click('.pad-bid >> nth=0');time.sleep(.5);S('4bid')
+    p.click('text=Start the auction');time.sleep(3.2);S('3auction');p.click('.bidb >> nth=0');time.sleep(.5);S('4bid')
     for _ in range(60):
         if p.locator('.stamp').count():break
         time.sleep(.3)
